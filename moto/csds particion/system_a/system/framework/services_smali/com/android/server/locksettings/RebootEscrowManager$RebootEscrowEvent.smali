@@ -1,0 +1,173 @@
+.class public Lcom/android/server/locksettings/RebootEscrowManager$RebootEscrowEvent;
+.super Ljava/lang/Object;
+.source "RebootEscrowManager.java"
+
+
+# annotations
+.annotation build Lcom/android/internal/annotations/VisibleForTesting;
+.end annotation
+
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/android/server/locksettings/RebootEscrowManager;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "RebootEscrowEvent"
+.end annotation
+
+
+# static fields
+.field static final CLEARED_LSKF_REQUEST:I = 0x3
+
+.field static final FOUND_ESCROW_DATA:I = 0x1
+
+.field static final REQUESTED_LSKF:I = 0x5
+
+.field static final RETRIEVED_LSKF_FOR_USER:I = 0x7
+
+.field static final RETRIEVED_STORED_KEK:I = 0x4
+
+.field static final SET_ARMED_STATUS:I = 0x2
+
+.field static final STORED_LSKF_FOR_USER:I = 0x6
+
+
+# instance fields
+.field final mEventId:I
+
+.field final mTimestamp:J
+
+.field final mUserId:Ljava/lang/Integer;
+
+.field final mWallTime:J
+
+
+# direct methods
+.method constructor <init>(I)V
+    .registers 3
+    .param p1, "eventId"    # I
+
+    .line 1033
+    const/4 v0, 0x0
+
+    invoke-direct {p0, p1, v0}, Lcom/android/server/locksettings/RebootEscrowManager$RebootEscrowEvent;-><init>(ILjava/lang/Integer;)V
+
+    .line 1034
+    return-void
+.end method
+
+.method constructor <init>(ILjava/lang/Integer;)V
+    .registers 5
+    .param p1, "eventId"    # I
+    .param p2, "userId"    # Ljava/lang/Integer;
+
+    .line 1036
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 1037
+    iput p1, p0, Lcom/android/server/locksettings/RebootEscrowManager$RebootEscrowEvent;->mEventId:I
+
+    .line 1038
+    iput-object p2, p0, Lcom/android/server/locksettings/RebootEscrowManager$RebootEscrowEvent;->mUserId:Ljava/lang/Integer;
+
+    .line 1039
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Lcom/android/server/locksettings/RebootEscrowManager$RebootEscrowEvent;->mTimestamp:J
+
+    .line 1040
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    iput-wide v0, p0, Lcom/android/server/locksettings/RebootEscrowManager$RebootEscrowEvent;->mWallTime:J
+
+    .line 1041
+    return-void
+.end method
+
+
+# virtual methods
+.method getEventDescription()Ljava/lang/String;
+    .registers 3
+
+    .line 1044
+    iget v0, p0, Lcom/android/server/locksettings/RebootEscrowManager$RebootEscrowEvent;->mEventId:I
+
+    packed-switch v0, :pswitch_data_2e
+
+    .line 1060
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v1, "Unknown event ID "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v1, p0, Lcom/android/server/locksettings/RebootEscrowManager$RebootEscrowEvent;->mEventId:I
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    .line 1058
+    :pswitch_19
+    const-string v0, "Retrieved LSKF for user"
+
+    return-object v0
+
+    .line 1056
+    :pswitch_1c
+    const-string v0, "Stored LSKF for user"
+
+    return-object v0
+
+    .line 1054
+    :pswitch_1f
+    const-string v0, "Requested LSKF"
+
+    return-object v0
+
+    .line 1052
+    :pswitch_22
+    const-string v0, "Retrieved stored KEK"
+
+    return-object v0
+
+    .line 1050
+    :pswitch_25
+    const-string v0, "Cleared request for LSKF"
+
+    return-object v0
+
+    .line 1048
+    :pswitch_28
+    const-string v0, "Set armed status"
+
+    return-object v0
+
+    .line 1046
+    :pswitch_2b
+    const-string v0, "Found escrow data"
+
+    return-object v0
+
+    :pswitch_data_2e
+    .packed-switch 0x1
+        :pswitch_2b
+        :pswitch_28
+        :pswitch_25
+        :pswitch_22
+        :pswitch_1f
+        :pswitch_1c
+        :pswitch_19
+    .end packed-switch
+.end method

@@ -1,0 +1,342 @@
+.class public Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;
+.super Lcom/android/x/uwb/com/google/uwb/support/ccc/CccParams;
+.source "CccPulseShapeCombo.java"
+
+
+# instance fields
+.field private final mInitiatorTx:I
+
+.field private final mResponderTx:I
+
+
+# direct methods
+.method public constructor <init>(II)V
+    .registers 3
+
+    .line 41
+    invoke-direct {p0}, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccParams;-><init>()V
+
+    .line 42
+    iput p1, p0, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->mInitiatorTx:I
+
+    .line 43
+    iput p2, p0, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->mResponderTx:I
+
+    return-void
+.end method
+
+.method public static bytesUsed()I
+    .registers 1
+
+    .line 0
+    const/4 v0, 0x1
+
+    return v0
+.end method
+
+.method public static fromBytes([BI)Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;
+    .registers 3
+
+    .line 51
+    aget-byte p0, p0, p1
+
+    shr-int/lit8 p1, p0, 0x4
+
+    and-int/lit8 p1, p1, 0xf
+
+    int-to-byte p1, p1
+
+    and-int/lit8 p0, p0, 0xf
+
+    int-to-byte p0, p0
+
+    .line 53
+    new-instance v0, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;
+
+    invoke-direct {v0, p1, p0}, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;-><init>(II)V
+
+    return-object v0
+.end method
+
+.method public static fromString(Ljava/lang/String;)Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;
+    .registers 3
+
+    .line 77
+    const-string v0, "\\."
+
+    const/4 v1, -0x1
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 78
+    array-length v1, v0
+
+    if-eqz v1, :cond_20
+
+    const/4 v1, 0x0
+
+    .line 82
+    aget-object v0, v0, v1
+
+    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v0
+
+    const/4 v1, 0x1
+
+    if-ne v0, v1, :cond_19
+
+    .line 86
+    invoke-static {p0}, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->parseBundleVersion1(Ljava/lang/String;)Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 89
+    :cond_19
+    const-string p0, "unknown bundle version"
+
+    invoke-static {p0}, Lcom/android/uwb/fusion/math/Matrix$$ExternalSyntheticBUOutline0;->m(Ljava/lang/String;)V
+
+    :goto_1e
+    const/4 p0, 0x0
+
+    return-object p0
+
+    .line 79
+    :cond_20
+    const-string v0, "Invalid pulse shape combo: "
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lcom/android/uwb/fusion/math/Matrix$$ExternalSyntheticBUOutline0;->m(Ljava/lang/String;)V
+
+    goto :goto_1e
+.end method
+
+.method private static parseBundleVersion1(Ljava/lang/String;)Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;
+    .registers 4
+
+    .line 94
+    const-string v0, "\\."
+
+    const/4 v1, -0x1
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->split(Ljava/lang/String;I)[Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 95
+    array-length v1, v0
+
+    const/4 v2, 0x4
+
+    if-ne v1, v2, :cond_2f
+
+    const/4 p0, 0x1
+
+    .line 100
+    aget-object p0, v0, p0
+
+    .line 102
+    invoke-static {p0}, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccParams;->isCorrectProtocol(Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_28
+
+    const/4 p0, 0x2
+
+    .line 106
+    aget-object p0, v0, p0
+
+    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result p0
+
+    const/4 v1, 0x3
+
+    .line 107
+    aget-object v0, v0, v1
+
+    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v0
+
+    .line 109
+    new-instance v1, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;
+
+    invoke-direct {v1, p0, v0}, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;-><init>(II)V
+
+    return-object v1
+
+    .line 103
+    :cond_28
+    const-string p0, "Invalid protocol"
+
+    invoke-static {p0}, Lcom/android/uwb/fusion/math/Matrix$$ExternalSyntheticBUOutline0;->m(Ljava/lang/String;)V
+
+    :goto_2d
+    const/4 p0, 0x0
+
+    return-object p0
+
+    .line 96
+    :cond_2f
+    const-string v0, "Invalid version 1 pulse shape combo: "
+
+    invoke-virtual {v0, p0}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lcom/android/uwb/fusion/math/Matrix$$ExternalSyntheticBUOutline0;->m(Ljava/lang/String;)V
+
+    goto :goto_2d
+.end method
+
+
+# virtual methods
+.method public equals(Ljava/lang/Object;)Z
+    .registers 5
+
+    .line 124
+    instance-of v0, p1, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_15
+
+    .line 125
+    check-cast p1, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;
+
+    .line 126
+    iget v0, p1, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->mInitiatorTx:I
+
+    iget v2, p0, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->mInitiatorTx:I
+
+    if-ne v0, v2, :cond_15
+
+    iget p1, p1, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->mResponderTx:I
+
+    iget p0, p0, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->mResponderTx:I
+
+    if-ne p1, p0, :cond_15
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_15
+    return v1
+.end method
+
+.method protected getBundleVersion()I
+    .registers 1
+
+    .line 0
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public hashCode()I
+    .registers 2
+
+    .line 134
+    iget v0, p0, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->mInitiatorTx:I
+
+    iget p0, p0, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->mResponderTx:I
+
+    filled-new-array {v0, p0}, [I
+
+    move-result-object p0
+
+    invoke-static {p0}, Ljava/util/Arrays;->hashCode([I)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public toBytes()[B
+    .registers 2
+
+    .line 57
+    iget v0, p0, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->mInitiatorTx:I
+
+    shl-int/lit8 v0, v0, 0x4
+
+    iget p0, p0, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->mResponderTx:I
+
+    or-int/2addr p0, v0
+
+    int-to-byte p0, p0
+
+    .line 58
+    invoke-static {}, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->bytesUsed()I
+
+    move-result v0
+
+    invoke-static {v0}, Ljava/nio/ByteBuffer;->allocate(I)Ljava/nio/ByteBuffer;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Ljava/nio/ByteBuffer;->put(B)Ljava/nio/ByteBuffer;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .registers 4
+
+    .line 67
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0}, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->getBundleVersion()I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, "."
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 69
+    invoke-virtual {p0}, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccParams;->getProtocolName()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget v2, p0, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->mInitiatorTx:I
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget p0, p0, Lcom/android/x/uwb/com/google/uwb/support/ccc/CccPulseShapeCombo;->mResponderTx:I
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method

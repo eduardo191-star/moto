@@ -1,0 +1,119 @@
+.class final Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;
+.super Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$Segment;
+.source "MapMakerInternalMap.java"
+
+
+# instance fields
+.field private final queueForKeys:Ljava/lang/ref/ReferenceQueue;
+
+.field private final queueForValues:Ljava/lang/ref/ReferenceQueue;
+
+
+# direct methods
+.method constructor <init>(Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap;I)V
+    .registers 3
+
+    .line 2201
+    invoke-direct {p0, p1, p2}, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$Segment;-><init>(Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap;I)V
+
+    .line 2195
+    new-instance p1, Ljava/lang/ref/ReferenceQueue;
+
+    invoke-direct {p1}, Ljava/lang/ref/ReferenceQueue;-><init>()V
+
+    iput-object p1, p0, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;->queueForKeys:Ljava/lang/ref/ReferenceQueue;
+
+    .line 2196
+    new-instance p1, Ljava/lang/ref/ReferenceQueue;
+
+    invoke-direct {p1}, Ljava/lang/ref/ReferenceQueue;-><init>()V
+
+    iput-object p1, p0, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;->queueForValues:Ljava/lang/ref/ReferenceQueue;
+
+    return-void
+.end method
+
+.method static synthetic access$1500(Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;)Ljava/lang/ref/ReferenceQueue;
+    .registers 1
+
+    .line 2193
+    iget-object p0, p0, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;->queueForValues:Ljava/lang/ref/ReferenceQueue;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1600(Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;)Ljava/lang/ref/ReferenceQueue;
+    .registers 1
+
+    .line 2193
+    iget-object p0, p0, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;->queueForKeys:Ljava/lang/ref/ReferenceQueue;
+
+    return-object p0
+.end method
+
+
+# virtual methods
+.method public bridge synthetic castForTesting(Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$InternalEntry;)Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$InternalEntry;
+    .registers 2
+
+    .line 2193
+    invoke-virtual {p0, p1}, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;->castForTesting(Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$InternalEntry;)Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueEntry;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public castForTesting(Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$InternalEntry;)Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueEntry;
+    .registers 2
+
+    .line 2223
+    check-cast p1, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueEntry;
+
+    return-object p1
+.end method
+
+.method maybeClearReferenceQueues()V
+    .registers 2
+
+    .line 2259
+    iget-object v0, p0, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;->queueForKeys:Ljava/lang/ref/ReferenceQueue;
+
+    invoke-virtual {p0, v0}, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$Segment;->clearReferenceQueue(Ljava/lang/ref/ReferenceQueue;)V
+
+    return-void
+.end method
+
+.method maybeDrainReferenceQueues()V
+    .registers 2
+
+    .line 2253
+    iget-object v0, p0, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;->queueForKeys:Ljava/lang/ref/ReferenceQueue;
+
+    invoke-virtual {p0, v0}, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$Segment;->drainKeyReferenceQueue(Ljava/lang/ref/ReferenceQueue;)V
+
+    .line 2254
+    iget-object v0, p0, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;->queueForValues:Ljava/lang/ref/ReferenceQueue;
+
+    invoke-virtual {p0, v0}, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$Segment;->drainValueReferenceQueue(Ljava/lang/ref/ReferenceQueue;)V
+
+    return-void
+.end method
+
+.method bridge synthetic self()Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$Segment;
+    .registers 1
+
+    .line 2193
+    invoke-virtual {p0}, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;->self()Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method self()Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueSegment;
+    .registers 1
+
+    .line 0
+    return-object p0
+.end method

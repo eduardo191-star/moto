@@ -1,0 +1,36 @@
+.class public final synthetic Landroid/net/connectivity/com/android/server/L2capNetworkProvider$ClientOffer$ConnectThread$$ExternalSyntheticLambda0;
+.super Ljava/lang/Object;
+.source "R8$$SyntheticClass"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic f$0:Landroid/net/connectivity/com/android/server/L2capNetworkProvider$ClientOffer$ConnectThread;
+
+
+# direct methods
+.method public synthetic constructor <init>(Landroid/net/connectivity/com/android/server/L2capNetworkProvider$ClientOffer$ConnectThread;)V
+    .registers 2
+
+    .line 0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Landroid/net/connectivity/com/android/server/L2capNetworkProvider$ClientOffer$ConnectThread$$ExternalSyntheticLambda0;->f$0:Landroid/net/connectivity/com/android/server/L2capNetworkProvider$ClientOffer$ConnectThread;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .registers 1
+
+    .line 0
+    iget-object p0, p0, Landroid/net/connectivity/com/android/server/L2capNetworkProvider$ClientOffer$ConnectThread$$ExternalSyntheticLambda0;->f$0:Landroid/net/connectivity/com/android/server/L2capNetworkProvider$ClientOffer$ConnectThread;
+
+    invoke-static {p0}, Landroid/net/connectivity/com/android/server/L2capNetworkProvider$ClientOffer$ConnectThread;->$r8$lambda$Npok5hU-_2yT2_-i-U8HXtF7J8c(Landroid/net/connectivity/com/android/server/L2capNetworkProvider$ClientOffer$ConnectThread;)V
+
+    return-void
+.end method

@@ -1,0 +1,169 @@
+.class public abstract Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;
+.super Lcom/android/x/uwb/com/google/common/collect/UnmodifiableIterator;
+.source "AbstractIterator.java"
+
+
+# instance fields
+.field private next:Ljava/lang/Object;
+
+.field private state:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+
+# direct methods
+.method protected constructor <init>()V
+    .registers 2
+
+    .line 71
+    invoke-direct {p0}, Lcom/android/x/uwb/com/google/common/collect/UnmodifiableIterator;-><init>()V
+
+    .line 68
+    sget-object v0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;->NOT_READY:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    iput-object v0, p0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->state:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    return-void
+.end method
+
+.method private tryToComputeNext()Z
+    .registers 3
+
+    .line 144
+    sget-object v0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;->FAILED:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    iput-object v0, p0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->state:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    .line 145
+    invoke-virtual {p0}, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->computeNext()Ljava/lang/Object;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->next:Ljava/lang/Object;
+
+    .line 146
+    iget-object v0, p0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->state:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    sget-object v1, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;->DONE:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    if-eq v0, v1, :cond_16
+
+    .line 147
+    sget-object v0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;->READY:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    iput-object v0, p0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->state:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_16
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+
+# virtual methods
+.method protected abstract computeNext()Ljava/lang/Object;
+.end method
+
+.method protected final endOfData()Ljava/lang/Object;
+    .registers 2
+
+    .line 126
+    sget-object v0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;->DONE:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    iput-object v0, p0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->state:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
+.method public final hasNext()Z
+    .registers 5
+
+    .line 132
+    iget-object v0, p0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->state:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    sget-object v1, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;->FAILED:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    const/4 v2, 0x0
+
+    const/4 v3, 0x1
+
+    if-eq v0, v1, :cond_a
+
+    move v0, v3
+
+    goto :goto_b
+
+    :cond_a
+    move v0, v2
+
+    :goto_b
+    invoke-static {v0}, Lcom/android/x/uwb/com/google/common/base/Preconditions;->checkState(Z)V
+
+    .line 133
+    iget-object v0, p0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->state:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v0
+
+    if-eqz v0, :cond_1f
+
+    const/4 v1, 0x2
+
+    if-eq v0, v1, :cond_1e
+
+    .line 140
+    invoke-direct {p0}, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->tryToComputeNext()Z
+
+    move-result p0
+
+    return p0
+
+    :cond_1e
+    return v2
+
+    :cond_1f
+    return v3
+.end method
+
+.method public final next()Ljava/lang/Object;
+    .registers 3
+
+    .line 157
+    invoke-virtual {p0}, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->hasNext()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_14
+
+    .line 160
+    sget-object v0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;->NOT_READY:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    iput-object v0, p0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->state:Lcom/android/x/uwb/com/google/common/collect/AbstractIterator$State;
+
+    .line 162
+    iget-object v0, p0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->next:Ljava/lang/Object;
+
+    invoke-static {v0}, Lcom/android/x/uwb/com/google/common/collect/NullnessCasts;->uncheckedCastNullableTToT(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    const/4 v1, 0x0
+
+    .line 163
+    iput-object v1, p0, Lcom/android/x/uwb/com/google/common/collect/AbstractIterator;->next:Ljava/lang/Object;
+
+    return-object v0
+
+    .line 158
+    :cond_14
+    new-instance p0, Ljava/util/NoSuchElementException;
+
+    invoke-direct {p0}, Ljava/util/NoSuchElementException;-><init>()V
+
+    throw p0
+.end method

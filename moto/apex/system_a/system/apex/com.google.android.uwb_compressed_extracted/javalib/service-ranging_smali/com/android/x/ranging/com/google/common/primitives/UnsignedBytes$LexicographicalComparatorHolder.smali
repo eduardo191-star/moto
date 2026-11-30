@@ -1,0 +1,89 @@
+.class Lcom/android/x/ranging/com/google/common/primitives/UnsignedBytes$LexicographicalComparatorHolder;
+.super Ljava/lang/Object;
+.source "UnsignedBytes.java"
+
+
+# static fields
+.field static final BEST_COMPARATOR:Ljava/util/Comparator;
+
+.field static final UNSAFE_COMPARATOR_NAME:Ljava/lang/String;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 2
+
+    .line 291
+    const-class v0, Lcom/android/x/ranging/com/google/common/primitives/UnsignedBytes$LexicographicalComparatorHolder;
+
+    .line 292
+    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "$UnsafeComparator"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/android/x/ranging/com/google/common/primitives/UnsignedBytes$LexicographicalComparatorHolder;->UNSAFE_COMPARATOR_NAME:Ljava/lang/String;
+
+    .line 294
+    invoke-static {}, Lcom/android/x/ranging/com/google/common/primitives/UnsignedBytes$LexicographicalComparatorHolder;->getBestComparator()Ljava/util/Comparator;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/android/x/ranging/com/google/common/primitives/UnsignedBytes$LexicographicalComparatorHolder;->BEST_COMPARATOR:Ljava/util/Comparator;
+
+    return-void
+.end method
+
+.method constructor <init>()V
+    .registers 1
+
+    .line 290
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method static getBestComparator()Ljava/util/Comparator;
+    .registers 2
+
+    .line 444
+    :try_start_0
+    sget-object v0, Lcom/android/x/ranging/com/google/common/primitives/UnsignedBytes$LexicographicalComparatorHolder;->UNSAFE_COMPARATOR_NAME:Ljava/lang/String;
+
+    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    .line 447
+    invoke-virtual {v0}, Ljava/lang/Class;->getEnumConstants()[Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-static {v0}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    check-cast v0, [Ljava/lang/Object;
+
+    const/4 v1, 0x0
+
+    .line 451
+    aget-object v0, v0, v1
+
+    check-cast v0, Ljava/util/Comparator;
+    :try_end_14
+    .catchall {:try_start_0 .. :try_end_14} :catchall_15
+
+    return-object v0
+
+    .line 454
+    :catchall_15
+    invoke-static {}, Lcom/android/x/ranging/com/google/common/primitives/UnsignedBytes;->lexicographicalComparatorJavaImpl()Ljava/util/Comparator;
+
+    move-result-object v0
+
+    return-object v0
+.end method

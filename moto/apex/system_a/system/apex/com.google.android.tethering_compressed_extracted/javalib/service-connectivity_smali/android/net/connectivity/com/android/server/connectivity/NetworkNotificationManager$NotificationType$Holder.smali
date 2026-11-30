@@ -1,0 +1,42 @@
+.class abstract Landroid/net/connectivity/com/android/server/connectivity/NetworkNotificationManager$NotificationType$Holder;
+.super Ljava/lang/Object;
+.source "NetworkNotificationManager.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroid/net/connectivity/com/android/server/connectivity/NetworkNotificationManager$NotificationType;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0xa
+    name = "Holder"
+.end annotation
+
+
+# static fields
+.field private static sIdToTypeMap:Landroid/util/SparseArray;
+
+
+# direct methods
+.method static bridge synthetic -$$Nest$sfgetsIdToTypeMap()Landroid/util/SparseArray;
+    .registers 1
+
+    .line 0
+    sget-object v0, Landroid/net/connectivity/com/android/server/connectivity/NetworkNotificationManager$NotificationType$Holder;->sIdToTypeMap:Landroid/util/SparseArray;
+
+    return-object v0
+.end method
+
+.method static constructor <clinit>()V
+    .registers 1
+
+    .line 72
+    new-instance v0, Landroid/util/SparseArray;
+
+    invoke-direct {v0}, Landroid/util/SparseArray;-><init>()V
+
+    sput-object v0, Landroid/net/connectivity/com/android/server/connectivity/NetworkNotificationManager$NotificationType$Holder;->sIdToTypeMap:Landroid/util/SparseArray;
+
+    return-void
+.end method

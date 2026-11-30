@@ -1,0 +1,30 @@
+.class public interface abstract annotation Landroid/net/http/internal/org/chromium/net/NetLogCaptureMode;
+.super Ljava/lang/Object;
+.source "NetLogCaptureMode.java"
+
+# interfaces
+.implements Ljava/lang/annotation/Annotation;
+
+
+# annotations
+.annotation runtime Ljava/lang/annotation/Retention;
+    value = .enum Ljava/lang/annotation/RetentionPolicy;->SOURCE:Ljava/lang/annotation/RetentionPolicy;
+.end annotation
+
+.annotation runtime Ljava/lang/annotation/Target;
+    value = {
+        .enum Ljava/lang/annotation/ElementType;->TYPE_USE:Ljava/lang/annotation/ElementType;
+    }
+.end annotation
+
+
+# static fields
+.field public static final blacklist DEFAULT:I = 0x1
+
+.field public static final blacklist EVERYTHING:I = 0x3
+
+.field public static final blacklist HEAVILY_REDACTED:I = 0x0
+
+.field public static final blacklist INCLUDE_SENSITIVE:I = 0x2
+
+.field public static final blacklist LAST:I = 0x3

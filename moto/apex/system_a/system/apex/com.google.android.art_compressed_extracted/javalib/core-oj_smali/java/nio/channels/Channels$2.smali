@@ -1,0 +1,387 @@
+.class Ljava/nio/channels/Channels$2;
+.super Ljava/io/InputStream;
+.source "Channels.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Ljava/nio/channels/Channels;->newInputStream(Ljava/nio/channels/AsynchronousByteChannel;)Ljava/io/InputStream;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field private blacklist b1:[B
+
+.field private blacklist bb:Ljava/nio/ByteBuffer;
+
+.field private blacklist bs:[B
+
+.field final synthetic blacklist val$ch:Ljava/nio/channels/AsynchronousByteChannel;
+
+
+# direct methods
+.method constructor blacklist <init>(Ljava/nio/channels/AsynchronousByteChannel;)V
+    .registers 2
+
+    .line 201
+    iput-object p1, p0, Ljava/nio/channels/Channels$2;->val$ch:Ljava/nio/channels/AsynchronousByteChannel;
+
+    invoke-direct {p0}, Ljava/io/InputStream;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public whitelist test-api close()V
+    .registers 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .line 255
+    iget-object v0, p0, Ljava/nio/channels/Channels$2;->val$ch:Ljava/nio/channels/AsynchronousByteChannel;
+
+    invoke-interface {v0}, Ljava/nio/channels/AsynchronousChannel;->close()V
+
+    .line 256
+    return-void
+.end method
+
+.method public declared-synchronized whitelist test-api read()I
+    .registers 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    monitor-enter p0
+
+    .line 209
+    :try_start_1
+    iget-object v0, p0, Ljava/nio/channels/Channels$2;->b1:[B
+
+    const/4 v1, 0x1
+
+    if-nez v0, :cond_d
+
+    .line 210
+    new-array v0, v1, [B
+
+    iput-object v0, p0, Ljava/nio/channels/Channels$2;->b1:[B
+
+    goto :goto_d
+
+    .line 208
+    .end local p0    # "this":Ljava/nio/channels/Channels$2;
+    :catchall_b
+    move-exception v0
+
+    goto :goto_21
+
+    .line 211
+    :cond_d
+    :goto_d
+    iget-object v0, p0, Ljava/nio/channels/Channels$2;->b1:[B
+
+    invoke-virtual {p0, v0}, Ljava/io/InputStream;->read([B)I
+
+    move-result v0
+
+    .line 212
+    .local v0, "n":I
+    if-ne v0, v1, :cond_1e
+
+    .line 213
+    iget-object v1, p0, Ljava/nio/channels/Channels$2;->b1:[B
+
+    const/4 v2, 0x0
+
+    aget-byte v1, v1, v2
+    :try_end_1a
+    .catchall {:try_start_1 .. :try_end_1a} :catchall_b
+
+    and-int/lit16 v1, v1, 0xff
+
+    monitor-exit p0
+
+    return v1
+
+    .line 214
+    :cond_1e
+    monitor-exit p0
+
+    const/4 v1, -0x1
+
+    return v1
+
+    .line 208
+    .end local v0    # "n":I
+    :goto_21
+    :try_start_21
+    monitor-exit p0
+    :try_end_22
+    .catchall {:try_start_21 .. :try_end_22} :catchall_b
+
+    throw v0
+.end method
+
+.method public declared-synchronized whitelist test-api read([BII)I
+    .registers 9
+    .param p1, "bs"    # [B
+    .param p2, "off"    # I
+    .param p3, "len"    # I
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    monitor-enter p0
+
+    .line 221
+    if-ltz p2, :cond_72
+
+    :try_start_3
+    array-length v0, p1
+
+    if-gt p2, v0, :cond_72
+
+    if-ltz p3, :cond_72
+
+    add-int v0, p2, p3
+
+    array-length v1, p1
+    :try_end_b
+    .catchall {:try_start_3 .. :try_end_b} :catchall_1d
+
+    if-gt v0, v1, :cond_72
+
+    add-int v0, p2, p3
+
+    if-ltz v0, :cond_72
+
+    .line 224
+    if-nez p3, :cond_16
+
+    .line 225
+    monitor-exit p0
+
+    const/4 v0, 0x0
+
+    return v0
+
+    .line 228
+    :cond_16
+    :try_start_16
+    iget-object v0, p0, Ljava/nio/channels/Channels$2;->bs:[B
+
+    if-ne v0, p1, :cond_1f
+
+    .line 229
+    iget-object v0, p0, Ljava/nio/channels/Channels$2;->bb:Ljava/nio/ByteBuffer;
+
+    goto :goto_23
+
+    .line 220
+    .end local p0    # "this":Ljava/nio/channels/Channels$2;
+    .end local p1    # "bs":[B
+    .end local p2    # "off":I
+    .end local p3    # "len":I
+    :catchall_1d
+    move-exception p1
+
+    goto :goto_78
+
+    .line 230
+    .restart local p1    # "bs":[B
+    .restart local p2    # "off":I
+    .restart local p3    # "len":I
+    :cond_1f
+    invoke-static {p1}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
+
+    move-result-object v0
+
+    :goto_23
+    nop
+
+    .line 231
+    .local v0, "bb":Ljava/nio/ByteBuffer;
+    invoke-virtual {v0, p2}, Ljava/nio/ByteBuffer;->position(I)Ljava/nio/Buffer;
+
+    .line 232
+    add-int v1, p2, p3
+
+    invoke-virtual {v0}, Ljava/nio/Buffer;->capacity()I
+
+    move-result v2
+
+    invoke-static {v1, v2}, Ljava/lang/Math;->min(II)I
+
+    move-result v1
+
+    invoke-virtual {v0, v1}, Ljava/nio/ByteBuffer;->limit(I)Ljava/nio/Buffer;
+
+    .line 233
+    iput-object v0, p0, Ljava/nio/channels/Channels$2;->bb:Ljava/nio/ByteBuffer;
+
+    .line 234
+    iput-object p1, p0, Ljava/nio/channels/Channels$2;->bs:[B
+    :try_end_38
+    .catchall {:try_start_16 .. :try_end_38} :catchall_1d
+
+    .line 236
+    const/4 v1, 0x0
+
+    .line 240
+    .local v1, "interrupted":Z
+    :goto_39
+    :try_start_39
+    iget-object v2, p0, Ljava/nio/channels/Channels$2;->val$ch:Ljava/nio/channels/AsynchronousByteChannel;
+
+    invoke-interface {v2, v0}, Ljava/nio/channels/AsynchronousByteChannel;->read(Ljava/nio/ByteBuffer;)Ljava/util/concurrent/Future;
+
+    move-result-object v2
+
+    invoke-interface {v2}, Ljava/util/concurrent/Future;->get()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Integer;
+
+    invoke-virtual {v2}, Ljava/lang/Integer;->intValue()I
+
+    move-result v2
+    :try_end_49
+    .catch Ljava/util/concurrent/ExecutionException; {:try_start_39 .. :try_end_49} :catch_58
+    .catch Ljava/lang/InterruptedException; {:try_start_39 .. :try_end_49} :catch_56
+    .catchall {:try_start_39 .. :try_end_49} :catchall_54
+
+    .line 248
+    if-eqz v1, :cond_52
+
+    .line 249
+    :try_start_4b
+    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Thread;->interrupt()V
+    :try_end_52
+    .catchall {:try_start_4b .. :try_end_52} :catchall_1d
+
+    .line 240
+    :cond_52
+    monitor-exit p0
+
+    return v2
+
+    .line 248
+    .restart local p0    # "this":Ljava/nio/channels/Channels$2;
+    :catchall_54
+    move-exception v2
+
+    goto :goto_68
+
+    .line 243
+    :catch_56
+    move-exception v2
+
+    goto :goto_5a
+
+    .line 241
+    :catch_58
+    move-exception v2
+
+    goto :goto_5d
+
+    .line 243
+    :goto_5a
+    nop
+
+    .line 244
+    .local v2, "ie":Ljava/lang/InterruptedException;
+    const/4 v1, 0x1
+
+    .line 245
+    .end local v2    # "ie":Ljava/lang/InterruptedException;
+    goto :goto_39
+
+    .line 241
+    :goto_5d
+    nop
+
+    .line 242
+    .local v2, "ee":Ljava/util/concurrent/ExecutionException;
+    :try_start_5e
+    new-instance v3, Ljava/io/IOException;
+
+    invoke-virtual {v2}, Ljava/lang/Throwable;->getCause()Ljava/lang/Throwable;
+
+    move-result-object v4
+
+    invoke-direct {v3, v4}, Ljava/io/IOException;-><init>(Ljava/lang/Throwable;)V
+
+    .end local v0    # "bb":Ljava/nio/ByteBuffer;
+    .end local v1    # "interrupted":Z
+    .end local p0    # "this":Ljava/nio/channels/Channels$2;
+    .end local p1    # "bs":[B
+    .end local p2    # "off":I
+    .end local p3    # "len":I
+    throw v3
+    :try_end_68
+    .catchall {:try_start_5e .. :try_end_68} :catchall_54
+
+    .line 248
+    .end local v2    # "ee":Ljava/util/concurrent/ExecutionException;
+    .restart local v0    # "bb":Ljava/nio/ByteBuffer;
+    .restart local v1    # "interrupted":Z
+    .restart local p0    # "this":Ljava/nio/channels/Channels$2;
+    .restart local p1    # "bs":[B
+    .restart local p2    # "off":I
+    .restart local p3    # "len":I
+    :goto_68
+    if-eqz v1, :cond_71
+
+    .line 249
+    :try_start_6a
+    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/Thread;->interrupt()V
+
+    .line 250
+    .end local p0    # "this":Ljava/nio/channels/Channels$2;
+    :cond_71
+    throw v2
+
+    .line 223
+    .end local v0    # "bb":Ljava/nio/ByteBuffer;
+    .end local v1    # "interrupted":Z
+    :cond_72
+    new-instance v0, Ljava/lang/IndexOutOfBoundsException;
+
+    invoke-direct {v0}, Ljava/lang/IndexOutOfBoundsException;-><init>()V
+
+    throw v0
+
+    .line 220
+    .end local p1    # "bs":[B
+    .end local p2    # "off":I
+    .end local p3    # "len":I
+    :goto_78
+    monitor-exit p0
+    :try_end_79
+    .catchall {:try_start_6a .. :try_end_79} :catchall_1d
+
+    throw p1
+.end method

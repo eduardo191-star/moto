@@ -1,0 +1,28 @@
+.class public final synthetic Lcom/android/server/adservices/consent/ConsentManager$$ExternalSyntheticLambda6;
+.super Ljava/lang/Object;
+.source "R8$$SyntheticClass"
+
+# interfaces
+.implements Lcom/android/adservices/shared/storage/AtomicFileDatastore$BatchUpdateOperation;
+
+
+# direct methods
+.method public synthetic constructor <init>()V
+    .registers 1
+
+    .line 0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final apply(Lcom/android/adservices/shared/storage/AtomicFileDatastore$BatchUpdater;)V
+    .registers 2
+
+    .line 0
+    invoke-static {p1}, Lcom/android/server/adservices/consent/ConsentManager;->$r8$lambda$1ke5Zbyh0jXcJZQ1TXmNyXnO_m0(Lcom/android/adservices/shared/storage/AtomicFileDatastore$BatchUpdater;)V
+
+    return-void
+.end method

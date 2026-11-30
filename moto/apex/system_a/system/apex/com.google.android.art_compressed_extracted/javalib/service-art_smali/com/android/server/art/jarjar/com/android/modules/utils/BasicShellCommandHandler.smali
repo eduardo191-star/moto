@@ -1,0 +1,662 @@
+.class public abstract Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;
+.super Ljava/lang/Object;
+.source "BasicShellCommandHandler.java"
+
+
+# instance fields
+.field private mArgPos:I
+
+.field private mArgs:[Ljava/lang/String;
+
+.field private mCmd:Ljava/lang/String;
+
+.field private mCurArgData:Ljava/lang/String;
+
+.field private mErr:Ljava/io/FileDescriptor;
+
+.field private mErrPrintWriter:Ljava/io/PrintWriter;
+
+.field private mFileErr:Ljava/io/FileOutputStream;
+
+.field private mFileIn:Ljava/io/FileInputStream;
+
+.field private mFileOut:Ljava/io/FileOutputStream;
+
+.field private mIn:Ljava/io/FileDescriptor;
+
+.field private mInputStream:Ljava/io/InputStream;
+
+.field private mOut:Ljava/io/FileDescriptor;
+
+.field private mOutPrintWriter:Ljava/io/PrintWriter;
+
+.field private mTarget:Landroid/os/Binder;
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 1
+
+    .line 34
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public exec(Landroid/os/Binder;Ljava/io/FileDescriptor;Ljava/io/FileDescriptor;Ljava/io/FileDescriptor;[Ljava/lang/String;)I
+    .registers 15
+
+    const/4 v0, 0x0
+
+    if-eqz p5, :cond_11
+
+    .line 78
+    array-length v1, p5
+
+    if-lez v1, :cond_11
+
+    .line 79
+    aget-object v0, p5, v0
+
+    const/4 v1, 0x1
+
+    move v8, v1
+
+    :goto_a
+    move-object v2, p0
+
+    move-object v3, p1
+
+    move-object v4, p2
+
+    move-object v5, p3
+
+    move-object v6, p4
+
+    move-object v7, p5
+
+    goto :goto_15
+
+    :cond_11
+    const/4 v1, 0x0
+
+    move v8, v0
+
+    move-object v0, v1
+
+    goto :goto_a
+
+    .line 85
+    :goto_15
+    invoke-virtual/range {v2 .. v8}, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->init(Landroid/os/Binder;Ljava/io/FileDescriptor;Ljava/io/FileDescriptor;Ljava/io/FileDescriptor;[Ljava/lang/String;I)V
+
+    .line 86
+    iput-object v0, v2, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mCmd:Ljava/lang/String;
+
+    .line 97
+    :try_start_1a
+    invoke-virtual {v2, v0}, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->onCommand(Ljava/lang/String;)I
+
+    move-result p0
+    :try_end_1e
+    .catchall {:try_start_1a .. :try_end_1e} :catchall_2d
+
+    .line 110
+    iget-object p1, v2, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mOutPrintWriter:Ljava/io/PrintWriter;
+
+    if-eqz p1, :cond_25
+
+    .line 111
+    invoke-virtual {p1}, Ljava/io/PrintWriter;->flush()V
+
+    .line 113
+    :cond_25
+    iget-object p1, v2, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mErrPrintWriter:Ljava/io/PrintWriter;
+
+    if-eqz p1, :cond_2c
+
+    .line 114
+    invoke-virtual {p1}, Ljava/io/PrintWriter;->flush()V
+
+    :cond_2c
+    return p0
+
+    :catchall_2d
+    move-exception v0
+
+    move-object p0, v0
+
+    .line 104
+    :try_start_2f
+    invoke-virtual {v2}, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->getErrPrintWriter()Ljava/io/PrintWriter;
+
+    move-result-object p1
+
+    .line 105
+    invoke-virtual {p1}, Ljava/io/PrintWriter;->println()V
+
+    .line 106
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string p3, "Exception occurred while executing \'"
+
+    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    iget-object p3, v2, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mCmd:Ljava/lang/String;
+
+    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p3, "\':"
+
+    invoke-virtual {p2, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {p1, p2}, Ljava/io/PrintWriter;->println(Ljava/lang/String;)V
+
+    .line 107
+    invoke-virtual {p0, p1}, Ljava/lang/Throwable;->printStackTrace(Ljava/io/PrintWriter;)V
+    :try_end_54
+    .catchall {:try_start_2f .. :try_end_54} :catchall_64
+
+    .line 110
+    iget-object p0, v2, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mOutPrintWriter:Ljava/io/PrintWriter;
+
+    if-eqz p0, :cond_5b
+
+    .line 111
+    invoke-virtual {p0}, Ljava/io/PrintWriter;->flush()V
+
+    .line 113
+    :cond_5b
+    iget-object p0, v2, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mErrPrintWriter:Ljava/io/PrintWriter;
+
+    if-eqz p0, :cond_62
+
+    .line 114
+    invoke-virtual {p0}, Ljava/io/PrintWriter;->flush()V
+
+    :cond_62
+    const/4 p0, -0x1
+
+    return p0
+
+    :catchall_64
+    move-exception v0
+
+    move-object p0, v0
+
+    .line 110
+    iget-object p1, v2, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mOutPrintWriter:Ljava/io/PrintWriter;
+
+    if-eqz p1, :cond_6d
+
+    .line 111
+    invoke-virtual {p1}, Ljava/io/PrintWriter;->flush()V
+
+    .line 113
+    :cond_6d
+    iget-object p1, v2, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mErrPrintWriter:Ljava/io/PrintWriter;
+
+    if-eqz p1, :cond_74
+
+    .line 114
+    invoke-virtual {p1}, Ljava/io/PrintWriter;->flush()V
+
+    .line 117
+    :cond_74
+    throw p0
+.end method
+
+.method public getErrFileDescriptor()Ljava/io/FileDescriptor;
+    .registers 1
+
+    .line 153
+    iget-object p0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mErr:Ljava/io/FileDescriptor;
+
+    return-object p0
+.end method
+
+.method public getErrPrintWriter()Ljava/io/PrintWriter;
+    .registers 3
+
+    .line 170
+    iget-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mErr:Ljava/io/FileDescriptor;
+
+    if-nez v0, :cond_9
+
+    .line 171
+    invoke-virtual {p0}, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->getOutPrintWriter()Ljava/io/PrintWriter;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 173
+    :cond_9
+    iget-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mErrPrintWriter:Ljava/io/PrintWriter;
+
+    if-nez v0, :cond_18
+
+    .line 174
+    new-instance v0, Ljava/io/PrintWriter;
+
+    invoke-virtual {p0}, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->getRawErrorStream()Ljava/io/OutputStream;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Ljava/io/PrintWriter;-><init>(Ljava/io/OutputStream;)V
+
+    iput-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mErrPrintWriter:Ljava/io/PrintWriter;
+
+    .line 176
+    :cond_18
+    iget-object p0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mErrPrintWriter:Ljava/io/PrintWriter;
+
+    return-object p0
+.end method
+
+.method public getInFileDescriptor()Ljava/io/FileDescriptor;
+    .registers 1
+
+    .line 183
+    iget-object p0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mIn:Ljava/io/FileDescriptor;
+
+    return-object p0
+.end method
+
+.method public getNextArg()Ljava/lang/String;
+    .registers 5
+
+    .line 244
+    iget-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mCurArgData:Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_8
+
+    .line 246
+    iput-object v1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mCurArgData:Ljava/lang/String;
+
+    return-object v0
+
+    .line 248
+    :cond_8
+    iget v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgPos:I
+
+    iget-object v2, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgs:[Ljava/lang/String;
+
+    array-length v3, v2
+
+    if-ge v0, v3, :cond_16
+
+    add-int/lit8 v1, v0, 0x1
+
+    .line 249
+    iput v1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgPos:I
+
+    aget-object p0, v2, v0
+
+    return-object p0
+
+    :cond_16
+    return-object v1
+.end method
+
+.method public getNextArgRequired()Ljava/lang/String;
+    .registers 4
+
+    .line 292
+    invoke-virtual {p0}, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->getNextArg()Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_7
+
+    return-object v0
+
+    .line 294
+    :cond_7
+    iget-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgs:[Ljava/lang/String;
+
+    iget p0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgPos:I
+
+    add-int/lit8 p0, p0, -0x1
+
+    aget-object p0, v0, p0
+
+    .line 295
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "Argument expected after \""
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p0, "\""
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method public getNextOption()Ljava/lang/String;
+    .registers 6
+
+    .line 211
+    iget-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mCurArgData:Ljava/lang/String;
+
+    const/4 v1, 0x1
+
+    if-nez v0, :cond_4e
+
+    .line 215
+    iget v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgPos:I
+
+    iget-object v2, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgs:[Ljava/lang/String;
+
+    array-length v3, v2
+
+    const/4 v4, 0x0
+
+    if-lt v0, v3, :cond_e
+
+    return-object v4
+
+    .line 218
+    :cond_e
+    aget-object v0, v2, v0
+
+    .line 219
+    const-string v2, "-"
+
+    invoke-virtual {v0, v2}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_19
+
+    return-object v4
+
+    .line 222
+    :cond_19
+    iget v2, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgPos:I
+
+    add-int/2addr v2, v1
+
+    iput v2, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgPos:I
+
+    .line 223
+    const-string v2, "--"
+
+    invoke-virtual {v0, v2}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_27
+
+    return-object v4
+
+    .line 226
+    :cond_27
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v2
+
+    if-le v2, v1, :cond_4b
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->charAt(I)C
+
+    move-result v1
+
+    const/16 v2, 0x2d
+
+    if-eq v1, v2, :cond_4b
+
+    .line 227
+    invoke-virtual {v0}, Ljava/lang/String;->length()I
+
+    move-result v1
+
+    const/4 v2, 0x2
+
+    if-le v1, v2, :cond_48
+
+    .line 228
+    invoke-virtual {v0, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    iput-object v1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mCurArgData:Ljava/lang/String;
+
+    const/4 p0, 0x0
+
+    .line 229
+    invoke-virtual {v0, p0, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 231
+    :cond_48
+    iput-object v4, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mCurArgData:Ljava/lang/String;
+
+    return-object v0
+
+    .line 235
+    :cond_4b
+    iput-object v4, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mCurArgData:Ljava/lang/String;
+
+    return-object v0
+
+    .line 212
+    :cond_4e
+    iget-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgs:[Ljava/lang/String;
+
+    iget p0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgPos:I
+
+    sub-int/2addr p0, v1
+
+    aget-object p0, v0, p0
+
+    .line 213
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "No argument expected after \""
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p0, "\""
+
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method public getOutPrintWriter()Ljava/io/PrintWriter;
+    .registers 3
+
+    .line 143
+    iget-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mOutPrintWriter:Ljava/io/PrintWriter;
+
+    if-nez v0, :cond_f
+
+    .line 144
+    new-instance v0, Ljava/io/PrintWriter;
+
+    invoke-virtual {p0}, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->getRawOutputStream()Ljava/io/OutputStream;
+
+    move-result-object v1
+
+    invoke-direct {v0, v1}, Ljava/io/PrintWriter;-><init>(Ljava/io/OutputStream;)V
+
+    iput-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mOutPrintWriter:Ljava/io/PrintWriter;
+
+    .line 146
+    :cond_f
+    iget-object p0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mOutPrintWriter:Ljava/io/PrintWriter;
+
+    return-object p0
+.end method
+
+.method public getRawErrorStream()Ljava/io/OutputStream;
+    .registers 3
+
+    .line 160
+    iget-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mFileErr:Ljava/io/FileOutputStream;
+
+    if-nez v0, :cond_d
+
+    .line 161
+    new-instance v0, Ljava/io/FileOutputStream;
+
+    iget-object v1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mErr:Ljava/io/FileDescriptor;
+
+    invoke-direct {v0, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/FileDescriptor;)V
+
+    iput-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mFileErr:Ljava/io/FileOutputStream;
+
+    .line 163
+    :cond_d
+    iget-object p0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mFileErr:Ljava/io/FileOutputStream;
+
+    return-object p0
+.end method
+
+.method public getRawOutputStream()Ljava/io/OutputStream;
+    .registers 3
+
+    .line 133
+    iget-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mFileOut:Ljava/io/FileOutputStream;
+
+    if-nez v0, :cond_d
+
+    .line 134
+    new-instance v0, Ljava/io/FileOutputStream;
+
+    iget-object v1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mOut:Ljava/io/FileDescriptor;
+
+    invoke-direct {v0, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/FileDescriptor;)V
+
+    iput-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mFileOut:Ljava/io/FileOutputStream;
+
+    .line 136
+    :cond_d
+    iget-object p0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mFileOut:Ljava/io/FileOutputStream;
+
+    return-object p0
+.end method
+
+.method public init(Landroid/os/Binder;Ljava/io/FileDescriptor;Ljava/io/FileDescriptor;Ljava/io/FileDescriptor;[Ljava/lang/String;I)V
+    .registers 7
+
+    .line 58
+    iput-object p1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mTarget:Landroid/os/Binder;
+
+    .line 59
+    iput-object p2, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mIn:Ljava/io/FileDescriptor;
+
+    .line 60
+    iput-object p3, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mOut:Ljava/io/FileDescriptor;
+
+    .line 61
+    iput-object p4, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mErr:Ljava/io/FileDescriptor;
+
+    .line 62
+    iput-object p5, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgs:[Ljava/lang/String;
+
+    const/4 p1, 0x0
+
+    .line 63
+    iput-object p1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mCmd:Ljava/lang/String;
+
+    .line 64
+    iput p6, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgPos:I
+
+    .line 65
+    iput-object p1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mCurArgData:Ljava/lang/String;
+
+    .line 66
+    iput-object p1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mFileIn:Ljava/io/FileInputStream;
+
+    .line 67
+    iput-object p1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mFileOut:Ljava/io/FileOutputStream;
+
+    .line 68
+    iput-object p1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mFileErr:Ljava/io/FileOutputStream;
+
+    .line 69
+    iput-object p1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mOutPrintWriter:Ljava/io/PrintWriter;
+
+    .line 70
+    iput-object p1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mErrPrintWriter:Ljava/io/PrintWriter;
+
+    .line 71
+    iput-object p1, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mInputStream:Ljava/io/InputStream;
+
+    return-void
+.end method
+
+.method public abstract onCommand(Ljava/lang/String;)I
+.end method
+
+.method public peekNextArg()Ljava/lang/String;
+    .registers 3
+
+    .line 256
+    iget-object v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mCurArgData:Ljava/lang/String;
+
+    if-eqz v0, :cond_5
+
+    return-object v0
+
+    .line 258
+    :cond_5
+    iget v0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgPos:I
+
+    iget-object p0, p0, Lcom/android/server/art/jarjar/com/android/modules/utils/BasicShellCommandHandler;->mArgs:[Ljava/lang/String;
+
+    array-length v1, p0
+
+    if-ge v0, v1, :cond_f
+
+    .line 259
+    aget-object p0, p0, v0
+
+    return-object p0
+
+    :cond_f
+    const/4 p0, 0x0
+
+    return-object p0
+.end method

@@ -1,0 +1,64 @@
+.class Lcom/android/sdksandbox/tools/smali/dexlib2/base/BaseAnnotationElement$1;
+.super Ljava/lang/Object;
+.source "BaseAnnotationElement.java"
+
+# interfaces
+.implements Ljava/util/Comparator;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/android/sdksandbox/tools/smali/dexlib2/base/BaseAnnotationElement;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# direct methods
+.method constructor <init>()V
+    .registers 1
+
+    .line 62
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public compare(Lcom/android/sdksandbox/tools/smali/dexlib2/iface/AnnotationElement;Lcom/android/sdksandbox/tools/smali/dexlib2/iface/AnnotationElement;)I
+    .registers 3
+
+    .line 65
+    invoke-interface {p1}, Lcom/android/sdksandbox/tools/smali/dexlib2/iface/AnnotationElement;->getName()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-interface {p2}, Lcom/android/sdksandbox/tools/smali/dexlib2/iface/AnnotationElement;->getName()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Ljava/lang/String;->compareTo(Ljava/lang/String;)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
+    .registers 3
+
+    .line 62
+    check-cast p1, Lcom/android/sdksandbox/tools/smali/dexlib2/iface/AnnotationElement;
+
+    check-cast p2, Lcom/android/sdksandbox/tools/smali/dexlib2/iface/AnnotationElement;
+
+    invoke-virtual {p0, p1, p2}, Lcom/android/sdksandbox/tools/smali/dexlib2/base/BaseAnnotationElement$1;->compare(Lcom/android/sdksandbox/tools/smali/dexlib2/iface/AnnotationElement;Lcom/android/sdksandbox/tools/smali/dexlib2/iface/AnnotationElement;)I
+
+    move-result p0
+
+    return p0
+.end method

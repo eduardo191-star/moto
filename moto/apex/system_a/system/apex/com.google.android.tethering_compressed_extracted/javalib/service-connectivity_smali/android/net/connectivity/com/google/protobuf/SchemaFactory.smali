@@ -1,0 +1,8 @@
+.class interface abstract Landroid/net/connectivity/com/google/protobuf/SchemaFactory;
+.super Ljava/lang/Object;
+.source "SchemaFactory.java"
+
+
+# virtual methods
+.method public abstract createSchema(Ljava/lang/Class;)Landroid/net/connectivity/com/google/protobuf/Schema;
+.end method

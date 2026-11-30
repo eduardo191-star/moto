@@ -1,0 +1,260 @@
+.class public final Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+.super Lcom/android/sdksandbox/protobuf/GeneratedMessageLite;
+.source "BroadcastReceiver.java"
+
+# interfaces
+.implements Lcom/android/sdksandbox/protobuf/MessageLiteOrBuilder;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers$Builder;
+    }
+.end annotation
+
+
+# static fields
+.field private static final DEFAULT_INSTANCE:Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+
+.field public static final INTENT_ACTIONS_FIELD_NUMBER:I = 0x1
+
+.field private static volatile PARSER:Lcom/android/sdksandbox/protobuf/Parser;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lcom/android/sdksandbox/protobuf/Parser;"
+        }
+    .end annotation
+.end field
+
+
+# instance fields
+.field private intentActions_:Lcom/android/sdksandbox/protobuf/Internal$ProtobufList;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lcom/android/sdksandbox/protobuf/Internal$ProtobufList;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method static bridge synthetic -$$Nest$sfgetDEFAULT_INSTANCE()Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+    .registers 1
+
+    .line 0
+    sget-object v0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;->DEFAULT_INSTANCE:Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+
+    return-object v0
+.end method
+
+.method static constructor <clinit>()V
+    .registers 2
+
+    .line 808
+    new-instance v0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+
+    invoke-direct {v0}, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;-><init>()V
+
+    .line 811
+    sput-object v0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;->DEFAULT_INSTANCE:Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+
+    .line 812
+    const-class v1, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+
+    invoke-static {v1, v0}, Lcom/android/sdksandbox/protobuf/GeneratedMessageLite;->registerDefaultInstance(Ljava/lang/Class;Lcom/android/sdksandbox/protobuf/GeneratedMessageLite;)V
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .registers 2
+
+    .line 466
+    invoke-direct {p0}, Lcom/android/sdksandbox/protobuf/GeneratedMessageLite;-><init>()V
+
+    .line 467
+    invoke-static {}, Lcom/android/sdksandbox/protobuf/GeneratedMessageLite;->emptyProtobufList()Lcom/android/sdksandbox/protobuf/Internal$ProtobufList;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;->intentActions_:Lcom/android/sdksandbox/protobuf/Internal$ProtobufList;
+
+    return-void
+.end method
+
+.method public static getDefaultInstance()Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+    .registers 1
+
+    .line 817
+    sget-object v0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;->DEFAULT_INSTANCE:Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+
+    return-object v0
+.end method
+
+.method public static parser()Lcom/android/sdksandbox/protobuf/Parser;
+    .registers 1
+
+    .line 823
+    sget-object v0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;->DEFAULT_INSTANCE:Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+
+    invoke-virtual {v0}, Lcom/android/sdksandbox/protobuf/GeneratedMessageLite;->getParserForType()Lcom/android/sdksandbox/protobuf/Parser;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+
+# virtual methods
+.method protected final dynamicMethod(Lcom/android/sdksandbox/protobuf/GeneratedMessageLite$MethodToInvoke;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 4
+
+    .line 760
+    sget-object p0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$1;->$SwitchMap$com$google$protobuf$GeneratedMessageLite$MethodToInvoke:[I
+
+    invoke-virtual {p1}, Ljava/lang/Enum;->ordinal()I
+
+    move-result p1
+
+    aget p0, p0, p1
+
+    const/4 p1, 0x0
+
+    packed-switch p0, :pswitch_data_54
+
+    .line 801
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    invoke-direct {p0}, Ljava/lang/UnsupportedOperationException;-><init>()V
+
+    throw p0
+
+    :pswitch_12
+    return-object p1
+
+    :pswitch_13
+    const/4 p0, 0x1
+
+    .line 795
+    invoke-static {p0}, Ljava/lang/Byte;->valueOf(B)Ljava/lang/Byte;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 780
+    :pswitch_19
+    sget-object p0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;->PARSER:Lcom/android/sdksandbox/protobuf/Parser;
+
+    if-nez p0, :cond_34
+
+    .line 782
+    const-class p1, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+
+    monitor-enter p1
+
+    .line 783
+    :try_start_20
+    sget-object p0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;->PARSER:Lcom/android/sdksandbox/protobuf/Parser;
+
+    if-nez p0, :cond_30
+
+    .line 785
+    new-instance p0, Lcom/android/sdksandbox/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;
+
+    sget-object p2, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;->DEFAULT_INSTANCE:Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+
+    invoke-direct {p0, p2}, Lcom/android/sdksandbox/protobuf/GeneratedMessageLite$DefaultInstanceBasedParser;-><init>(Lcom/android/sdksandbox/protobuf/GeneratedMessageLite;)V
+
+    .line 788
+    sput-object p0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;->PARSER:Lcom/android/sdksandbox/protobuf/Parser;
+
+    goto :goto_30
+
+    :catchall_2e
+    move-exception p0
+
+    goto :goto_32
+
+    .line 790
+    :cond_30
+    :goto_30
+    monitor-exit p1
+
+    return-object p0
+
+    :goto_32
+    monitor-exit p1
+    :try_end_33
+    .catchall {:try_start_20 .. :try_end_33} :catchall_2e
+
+    throw p0
+
+    :cond_34
+    return-object p0
+
+    .line 777
+    :pswitch_35
+    sget-object p0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;->DEFAULT_INSTANCE:Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+
+    return-object p0
+
+    .line 768
+    :pswitch_38
+    const-string p0, "intentActions_"
+
+    filled-new-array {p0}, [Ljava/lang/Object;
+
+    move-result-object p0
+
+    .line 771
+    const-string p1, "\u0000\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u021a"
+
+    .line 773
+    sget-object p2, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;->DEFAULT_INSTANCE:Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+
+    invoke-static {p2, p1, p0}, Lcom/android/sdksandbox/protobuf/GeneratedMessageLite;->newMessageInfo(Lcom/android/sdksandbox/protobuf/MessageLite;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 765
+    :pswitch_47
+    new-instance p0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers$Builder;
+
+    invoke-direct {p0, p1}, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers$Builder;-><init>(Lcom/android/server/sdksandbox/proto/BroadcastReceiver-IA;)V
+
+    return-object p0
+
+    .line 762
+    :pswitch_4d
+    new-instance p0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;
+
+    invoke-direct {p0}, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;-><init>()V
+
+    return-object p0
+
+    nop
+
+    :pswitch_data_54
+    .packed-switch 0x1
+        :pswitch_4d
+        :pswitch_47
+        :pswitch_38
+        :pswitch_35
+        :pswitch_19
+        :pswitch_13
+        :pswitch_12
+    .end packed-switch
+.end method
+
+.method public getIntentActionsList()Ljava/util/List;
+    .registers 1
+
+    .line 477
+    iget-object p0, p0, Lcom/android/server/sdksandbox/proto/BroadcastReceiver$AllowedBroadcastReceivers;->intentActions_:Lcom/android/sdksandbox/protobuf/Internal$ProtobufList;
+
+    return-object p0
+.end method

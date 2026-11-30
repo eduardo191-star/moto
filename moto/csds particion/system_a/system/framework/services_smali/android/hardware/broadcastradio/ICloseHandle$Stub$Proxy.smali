@@ -1,0 +1,389 @@
+.class Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;
+.super Ljava/lang/Object;
+.source "ICloseHandle.java"
+
+# interfaces
+.implements Landroid/hardware/broadcastradio/ICloseHandle;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroid/hardware/broadcastradio/ICloseHandle$Stub;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0xa
+    name = "Proxy"
+.end annotation
+
+
+# instance fields
+.field private mCachedHash:Ljava/lang/String;
+
+.field private mCachedVersion:I
+
+.field private mRemote:Landroid/os/IBinder;
+
+
+# direct methods
+.method constructor <init>(Landroid/os/IBinder;)V
+    .registers 3
+    .param p1, "remote"    # Landroid/os/IBinder;
+
+    .line 103
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 106
+    const/4 v0, -0x1
+
+    iput v0, p0, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->mCachedVersion:I
+
+    .line 107
+    const-string v0, "-1"
+
+    iput-object v0, p0, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->mCachedHash:Ljava/lang/String;
+
+    .line 104
+    iput-object p1, p0, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->mRemote:Landroid/os/IBinder;
+
+    .line 105
+    return-void
+.end method
+
+
+# virtual methods
+.method public asBinder()Landroid/os/IBinder;
+    .registers 2
+
+    .line 110
+    iget-object v0, p0, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->mRemote:Landroid/os/IBinder;
+
+    return-object v0
+.end method
+
+.method public close()V
+    .registers 6
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 118
+    invoke-virtual {p0}, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->asBinder()Landroid/os/IBinder;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroid/os/Parcel;->obtain(Landroid/os/IBinder;)Landroid/os/Parcel;
+
+    move-result-object v0
+
+    .line 119
+    .local v0, "_data":Landroid/os/Parcel;
+    invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
+
+    move-result-object v1
+
+    .line 121
+    .local v1, "_reply":Landroid/os/Parcel;
+    :try_start_c
+    sget-object v2, Landroid/hardware/broadcastradio/ICloseHandle;->DESCRIPTOR:Ljava/lang/String;
+
+    invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeInterfaceToken(Ljava/lang/String;)V
+
+    .line 122
+    iget-object v2, p0, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->mRemote:Landroid/os/IBinder;
+
+    const/4 v3, 0x1
+
+    const/4 v4, 0x0
+
+    invoke-interface {v2, v3, v0, v1, v4}, Landroid/os/IBinder;->transact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
+
+    move-result v2
+
+    .line 123
+    .local v2, "_status":Z
+    if-eqz v2, :cond_28
+
+    .line 126
+    invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
+    :try_end_1e
+    .catchall {:try_start_c .. :try_end_1e} :catchall_26
+
+    .line 129
+    .end local v2    # "_status":Z
+    invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
+
+    .line 130
+    invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
+
+    .line 131
+    nop
+
+    .line 132
+    return-void
+
+    .line 129
+    :catchall_26
+    move-exception v2
+
+    goto :goto_30
+
+    .line 124
+    .restart local v2    # "_status":Z
+    :cond_28
+    :try_start_28
+    new-instance v3, Landroid/os/RemoteException;
+
+    const-string v4, "Method close is unimplemented."
+
+    invoke-direct {v3, v4}, Landroid/os/RemoteException;-><init>(Ljava/lang/String;)V
+
+    .end local v0    # "_data":Landroid/os/Parcel;
+    .end local v1    # "_reply":Landroid/os/Parcel;
+    .end local p0    # "this":Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;
+    throw v3
+    :try_end_30
+    .catchall {:try_start_28 .. :try_end_30} :catchall_26
+
+    .line 129
+    .end local v2    # "_status":Z
+    .restart local v0    # "_data":Landroid/os/Parcel;
+    .restart local v1    # "_reply":Landroid/os/Parcel;
+    .restart local p0    # "this":Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;
+    :goto_30
+    invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
+
+    .line 130
+    invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
+
+    .line 131
+    throw v2
+.end method
+
+.method public getInterfaceDescriptor()Ljava/lang/String;
+    .registers 2
+
+    .line 114
+    sget-object v0, Landroid/hardware/broadcastradio/ICloseHandle;->DESCRIPTOR:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public declared-synchronized getInterfaceHash()Ljava/lang/String;
+    .registers 6
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    monitor-enter p0
+
+    .line 152
+    :try_start_1
+    const-string v0, "-1"
+
+    iget-object v1, p0, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->mCachedHash:Ljava/lang/String;
+
+    invoke-virtual {v0, v1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_40
+
+    .line 153
+    invoke-virtual {p0}, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->asBinder()Landroid/os/IBinder;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroid/os/Parcel;->obtain(Landroid/os/IBinder;)Landroid/os/Parcel;
+
+    move-result-object v0
+
+    .line 154
+    .local v0, "data":Landroid/os/Parcel;
+    invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
+
+    move-result-object v1
+    :try_end_17
+    .catchall {:try_start_1 .. :try_end_17} :catchall_36
+
+    .line 156
+    .local v1, "reply":Landroid/os/Parcel;
+    :try_start_17
+    sget-object v2, Landroid/hardware/broadcastradio/ICloseHandle;->DESCRIPTOR:Ljava/lang/String;
+
+    invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeInterfaceToken(Ljava/lang/String;)V
+
+    .line 157
+    iget-object v2, p0, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->mRemote:Landroid/os/IBinder;
+
+    const v3, 0xfffffe
+
+    const/4 v4, 0x0
+
+    invoke-interface {v2, v3, v0, v1, v4}, Landroid/os/IBinder;->transact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
+
+    move-result v2
+
+    .line 158
+    .local v2, "_status":Z
+    invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
+
+    .line 159
+    invoke-virtual {v1}, Landroid/os/Parcel;->readString()Ljava/lang/String;
+
+    move-result-object v3
+
+    iput-object v3, p0, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->mCachedHash:Ljava/lang/String;
+    :try_end_2f
+    .catchall {:try_start_17 .. :try_end_2f} :catchall_38
+
+    .line 161
+    .end local v2    # "_status":Z
+    :try_start_2f
+    invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
+
+    .line 162
+    invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
+
+    .line 163
+    goto :goto_40
+
+    .line 151
+    .end local v0    # "data":Landroid/os/Parcel;
+    .end local v1    # "reply":Landroid/os/Parcel;
+    .end local p0    # "this":Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;
+    :catchall_36
+    move-exception v0
+
+    goto :goto_44
+
+    .line 161
+    .restart local v0    # "data":Landroid/os/Parcel;
+    .restart local v1    # "reply":Landroid/os/Parcel;
+    :catchall_38
+    move-exception v2
+
+    invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
+
+    .line 162
+    invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
+
+    .line 163
+    throw v2
+
+    .line 165
+    .end local v0    # "data":Landroid/os/Parcel;
+    .end local v1    # "reply":Landroid/os/Parcel;
+    :cond_40
+    :goto_40
+    iget-object v0, p0, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->mCachedHash:Ljava/lang/String;
+    :try_end_42
+    .catchall {:try_start_2f .. :try_end_42} :catchall_36
+
+    monitor-exit p0
+
+    return-object v0
+
+    .line 151
+    :goto_44
+    monitor-exit p0
+
+    throw v0
+.end method
+
+.method public getInterfaceVersion()I
+    .registers 6
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 135
+    iget v0, p0, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->mCachedVersion:I
+
+    const/4 v1, -0x1
+
+    if-ne v0, v1, :cond_38
+
+    .line 136
+    invoke-virtual {p0}, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->asBinder()Landroid/os/IBinder;
+
+    move-result-object v0
+
+    invoke-static {v0}, Landroid/os/Parcel;->obtain(Landroid/os/IBinder;)Landroid/os/Parcel;
+
+    move-result-object v0
+
+    .line 137
+    .local v0, "data":Landroid/os/Parcel;
+    invoke-static {}, Landroid/os/Parcel;->obtain()Landroid/os/Parcel;
+
+    move-result-object v1
+
+    .line 139
+    .local v1, "reply":Landroid/os/Parcel;
+    :try_start_11
+    sget-object v2, Landroid/hardware/broadcastradio/ICloseHandle;->DESCRIPTOR:Ljava/lang/String;
+
+    invoke-virtual {v0, v2}, Landroid/os/Parcel;->writeInterfaceToken(Ljava/lang/String;)V
+
+    .line 140
+    iget-object v2, p0, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->mRemote:Landroid/os/IBinder;
+
+    const v3, 0xffffff
+
+    const/4 v4, 0x0
+
+    invoke-interface {v2, v3, v0, v1, v4}, Landroid/os/IBinder;->transact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z
+
+    move-result v2
+
+    .line 141
+    .local v2, "_status":Z
+    invoke-virtual {v1}, Landroid/os/Parcel;->readException()V
+
+    .line 142
+    invoke-virtual {v1}, Landroid/os/Parcel;->readInt()I
+
+    move-result v3
+
+    iput v3, p0, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->mCachedVersion:I
+    :try_end_29
+    .catchall {:try_start_11 .. :try_end_29} :catchall_30
+
+    .line 144
+    .end local v2    # "_status":Z
+    invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
+
+    .line 145
+    invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
+
+    .line 146
+    goto :goto_38
+
+    .line 144
+    :catchall_30
+    move-exception v2
+
+    invoke-virtual {v1}, Landroid/os/Parcel;->recycle()V
+
+    .line 145
+    invoke-virtual {v0}, Landroid/os/Parcel;->recycle()V
+
+    .line 146
+    throw v2
+
+    .line 148
+    .end local v0    # "data":Landroid/os/Parcel;
+    .end local v1    # "reply":Landroid/os/Parcel;
+    :cond_38
+    :goto_38
+    iget v0, p0, Landroid/hardware/broadcastradio/ICloseHandle$Stub$Proxy;->mCachedVersion:I
+
+    return v0
+.end method

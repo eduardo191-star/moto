@@ -1,0 +1,39 @@
+.class final Lcom/android/wifi/x/com/google/common/util/concurrent/InterruptibleTask$Blocker;
+.super Ljava/util/concurrent/locks/AbstractOwnableSynchronizer;
+.source "InterruptibleTask.java"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field private final task:Lcom/android/wifi/x/com/google/common/util/concurrent/InterruptibleTask;
+
+
+# virtual methods
+.method getOwner()Ljava/lang/Thread;
+    .registers 1
+
+    .line 240
+    invoke-super {p0}, Ljava/util/concurrent/locks/AbstractOwnableSynchronizer;->getExclusiveOwnerThread()Ljava/lang/Thread;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public run()V
+    .registers 1
+
+    .line 0
+    return-void
+.end method
+
+.method public toString()Ljava/lang/String;
+    .registers 1
+
+    const/4 p0, 0x0
+
+    .line 245
+    throw p0
+.end method

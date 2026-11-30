@@ -1,0 +1,228 @@
+.class public Lvendor/mediatek/hardware/mtkradioex/messaging/IMtkRadioExMessaging$Default;
+.super Ljava/lang/Object;
+.source "IMtkRadioExMessaging.java"
+
+# interfaces
+.implements Lvendor/mediatek/hardware/mtkradioex/messaging/IMtkRadioExMessaging;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lvendor/mediatek/hardware/mtkradioex/messaging/IMtkRadioExMessaging;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "Default"
+.end annotation
+
+
+# direct methods
+.method public constructor blacklist <init>()V
+    .registers 1
+
+    .line 17
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public whitelist asBinder()Landroid/os/IBinder;
+    .registers 2
+
+    .line 65
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public blacklist exitSCBM(II)V
+    .registers 3
+    .param p1, "serial"    # I
+    .param p2, "clientId"    # I
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 48
+    return-void
+.end method
+
+.method public blacklist getGsmBroadcastActivation(II)V
+    .registers 3
+    .param p1, "serial"    # I
+    .param p2, "clientId"    # I
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 21
+    return-void
+.end method
+
+.method public blacklist getGsmBroadcastLangs(II)V
+    .registers 3
+    .param p1, "serial"    # I
+    .param p2, "clientId"    # I
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 24
+    return-void
+.end method
+
+.method public blacklist getInterfaceHash()Ljava/lang/String;
+    .registers 2
+
+    .line 61
+    const-string v0, ""
+
+    return-object v0
+.end method
+
+.method public blacklist getInterfaceVersion()I
+    .registers 2
+
+    .line 57
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public blacklist getSmsMemStatus(II)V
+    .registers 3
+    .param p1, "serial"    # I
+    .param p2, "clientId"    # I
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 27
+    return-void
+.end method
+
+.method public blacklist getSmsParameters(II)V
+    .registers 3
+    .param p1, "serial"    # I
+    .param p2, "clientId"    # I
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 30
+    return-void
+.end method
+
+.method public blacklist getSmsRuimMemoryStatus(II)V
+    .registers 3
+    .param p1, "serial"    # I
+    .param p2, "clientId"    # I
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 33
+    return-void
+.end method
+
+.method public blacklist removeCbMsg(IIII)V
+    .registers 5
+    .param p1, "serial"    # I
+    .param p2, "channelId"    # I
+    .param p3, "serialId"    # I
+    .param p4, "clientId"    # I
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 36
+    return-void
+.end method
+
+.method public blacklist responseAcknowledgementMtk()V
+    .registers 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 51
+    return-void
+.end method
+
+.method public blacklist setEtws(III)V
+    .registers 4
+    .param p1, "serial"    # I
+    .param p2, "mode"    # I
+    .param p3, "clientId"    # I
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 39
+    return-void
+.end method
+
+.method public blacklist setGsmBroadcastLangs(ILjava/lang/String;I)V
+    .registers 4
+    .param p1, "serial"    # I
+    .param p2, "langs"    # Ljava/lang/String;
+    .param p3, "clientId"    # I
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 42
+    return-void
+.end method
+
+.method public blacklist setResponseFunctionsMtk(Lvendor/mediatek/hardware/mtkradioex/messaging/IMtkRadioExMessagingResponse;Lvendor/mediatek/hardware/mtkradioex/messaging/IMtkRadioExMessagingIndication;)V
+    .registers 3
+    .param p1, "radioResponse"    # Lvendor/mediatek/hardware/mtkradioex/messaging/IMtkRadioExMessagingResponse;
+    .param p2, "radioIndication"    # Lvendor/mediatek/hardware/mtkradioex/messaging/IMtkRadioExMessagingIndication;
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 54
+    return-void
+.end method
+
+.method public blacklist setSmsParameters(ILvendor/mediatek/hardware/mtkradioex/messaging/SmsParams;I)V
+    .registers 4
+    .param p1, "serial"    # I
+    .param p2, "message"    # Lvendor/mediatek/hardware/mtkradioex/messaging/SmsParams;
+    .param p3, "clientId"    # I
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Landroid/os/RemoteException;
+        }
+    .end annotation
+
+    .line 45
+    return-void
+.end method

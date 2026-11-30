@@ -1,0 +1,54 @@
+.class final Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry$LinkedWeakKeyStrongValueEntry;
+.super Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry;
+.source "MapMakerInternalMap.java"
+
+
+# instance fields
+.field private final next:Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry;
+
+
+# direct methods
+.method private constructor <init>(Ljava/lang/ref/ReferenceQueue;Ljava/lang/Object;ILcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry;)V
+    .registers 6
+
+    const/4 v0, 0x0
+
+    .line 806
+    invoke-direct {p0, p1, p2, p3, v0}, Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry;-><init>(Ljava/lang/ref/ReferenceQueue;Ljava/lang/Object;ILcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$1;)V
+
+    .line 807
+    iput-object p4, p0, Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry$LinkedWeakKeyStrongValueEntry;->next:Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry;
+
+    return-void
+.end method
+
+.method synthetic constructor <init>(Ljava/lang/ref/ReferenceQueue;Ljava/lang/Object;ILcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry;Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$1;)V
+    .registers 6
+
+    .line 800
+    invoke-direct {p0, p1, p2, p3, p4}, Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry$LinkedWeakKeyStrongValueEntry;-><init>(Ljava/lang/ref/ReferenceQueue;Ljava/lang/Object;ILcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public bridge synthetic getNext()Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$InternalEntry;
+    .registers 1
+
+    .line 800
+    invoke-virtual {p0}, Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry$LinkedWeakKeyStrongValueEntry;->getNext()Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public getNext()Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry;
+    .registers 1
+
+    .line 812
+    iget-object p0, p0, Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry$LinkedWeakKeyStrongValueEntry;->next:Lcom/android/x/uwb/com/google/common/collect/MapMakerInternalMap$WeakKeyStrongValueEntry;
+
+    return-object p0
+.end method

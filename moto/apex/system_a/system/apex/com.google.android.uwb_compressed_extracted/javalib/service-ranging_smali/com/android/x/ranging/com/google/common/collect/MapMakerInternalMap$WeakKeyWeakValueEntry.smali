@@ -1,0 +1,70 @@
+.class Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueEntry;
+.super Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$AbstractWeakKeyEntry;
+.source "MapMakerInternalMap.java"
+
+# interfaces
+.implements Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakValueEntry;
+
+
+# instance fields
+.field private volatile valueReference:Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakValueReference;
+
+
+# direct methods
+.method constructor <init>(Ljava/lang/ref/ReferenceQueue;Ljava/lang/Object;I)V
+    .registers 4
+
+    .line 888
+    invoke-direct {p0, p1, p2, p3}, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$AbstractWeakKeyEntry;-><init>(Ljava/lang/ref/ReferenceQueue;Ljava/lang/Object;I)V
+
+    .line 885
+    invoke-static {}, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap;->unsetWeakValueReference()Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakValueReference;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueEntry;->valueReference:Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakValueReference;
+
+    return-void
+.end method
+
+.method static synthetic access$1400(Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueEntry;)Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakValueReference;
+    .registers 1
+
+    .line 881
+    iget-object p0, p0, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueEntry;->valueReference:Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakValueReference;
+
+    return-object p0
+.end method
+
+.method static synthetic access$1402(Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueEntry;Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakValueReference;)Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakValueReference;
+    .registers 2
+
+    .line 881
+    iput-object p1, p0, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueEntry;->valueReference:Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakValueReference;
+
+    return-object p1
+.end method
+
+
+# virtual methods
+.method public final getValue()Ljava/lang/Object;
+    .registers 1
+
+    .line 893
+    iget-object p0, p0, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueEntry;->valueReference:Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakValueReference;
+
+    invoke-interface {p0}, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakValueReference;->get()Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final getValueReference()Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakValueReference;
+    .registers 1
+
+    .line 898
+    iget-object p0, p0, Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakKeyWeakValueEntry;->valueReference:Lcom/android/x/ranging/com/google/common/collect/MapMakerInternalMap$WeakValueReference;
+
+    return-object p0
+.end method

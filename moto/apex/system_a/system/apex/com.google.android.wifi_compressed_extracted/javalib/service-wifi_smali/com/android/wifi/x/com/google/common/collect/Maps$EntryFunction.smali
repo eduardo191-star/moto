@@ -1,0 +1,114 @@
+.class abstract enum Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+.super Ljava/lang/Enum;
+.source "Maps.java"
+
+# interfaces
+.implements Lcom/android/wifi/x/com/google/common/base/Function;
+
+
+# static fields
+.field private static final synthetic $VALUES:[Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+.field public static final enum KEY:Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+.field public static final enum VALUE:Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+
+# direct methods
+.method private static synthetic $values()[Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+    .registers 2
+
+    .line 93
+    sget-object v0, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;->KEY:Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+    sget-object v1, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;->VALUE:Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+    filled-new-array {v0, v1}, [Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static constructor <clinit>()V
+    .registers 3
+
+    .line 94
+    new-instance v0, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction$1;
+
+    const-string v1, "KEY"
+
+    const/4 v2, 0x0
+
+    invoke-direct {v0, v1, v2}, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction$1;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;->KEY:Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+    .line 101
+    new-instance v0, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction$2;
+
+    const-string v1, "VALUE"
+
+    const/4 v2, 0x1
+
+    invoke-direct {v0, v1, v2}, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction$2;-><init>(Ljava/lang/String;I)V
+
+    sput-object v0, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;->VALUE:Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+    .line 93
+    invoke-static {}, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;->$values()[Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+    move-result-object v0
+
+    sput-object v0, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;->$VALUES:[Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+    return-void
+.end method
+
+.method private constructor <init>(Ljava/lang/String;I)V
+    .registers 3
+
+    .line 93
+    invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
+
+    return-void
+.end method
+
+.method synthetic constructor <init>(Ljava/lang/String;ILcom/android/wifi/x/com/google/common/collect/Maps$1;)V
+    .registers 4
+
+    .line 93
+    invoke-direct {p0, p1, p2}, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;-><init>(Ljava/lang/String;I)V
+
+    return-void
+.end method
+
+.method public static valueOf(Ljava/lang/String;)Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+    .registers 2
+
+    .line 93
+    const-class v0, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+    invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+
+    move-result-object p0
+
+    check-cast p0, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+    return-object p0
+.end method
+
+.method public static values()[Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+    .registers 1
+
+    .line 93
+    sget-object v0, Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;->$VALUES:[Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+    invoke-virtual {v0}, [Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;->clone()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, [Lcom/android/wifi/x/com/google/common/collect/Maps$EntryFunction;
+
+    return-object v0
+.end method

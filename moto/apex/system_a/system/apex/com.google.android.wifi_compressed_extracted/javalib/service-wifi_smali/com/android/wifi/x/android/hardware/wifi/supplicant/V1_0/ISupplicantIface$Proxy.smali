@@ -1,0 +1,209 @@
+.class public final Lcom/android/wifi/x/android/hardware/wifi/supplicant/V1_0/ISupplicantIface$Proxy;
+.super Ljava/lang/Object;
+.source "ISupplicantIface.java"
+
+# interfaces
+.implements Lcom/android/wifi/x/android/hardware/wifi/supplicant/V1_0/ISupplicantIface;
+
+
+# instance fields
+.field private mRemote:Landroid/os/IHwBinder;
+
+
+# direct methods
+.method public constructor <init>(Landroid/os/IHwBinder;)V
+    .registers 2
+
+    .line 473
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 474
+    invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    check-cast p1, Landroid/os/IHwBinder;
+
+    iput-object p1, p0, Lcom/android/wifi/x/android/hardware/wifi/supplicant/V1_0/ISupplicantIface$Proxy;->mRemote:Landroid/os/IHwBinder;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public asBinder()Landroid/os/IHwBinder;
+    .registers 1
+
+    .line 479
+    iget-object p0, p0, Lcom/android/wifi/x/android/hardware/wifi/supplicant/V1_0/ISupplicantIface$Proxy;->mRemote:Landroid/os/IHwBinder;
+
+    return-object p0
+.end method
+
+.method public final equals(Ljava/lang/Object;)Z
+    .registers 2
+
+    .line 494
+    invoke-static {p0, p1}, Landroid/os/HidlSupport;->interfacesEqual(Landroid/os/IHwInterface;Ljava/lang/Object;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final hashCode()I
+    .registers 1
+
+    .line 499
+    invoke-virtual {p0}, Lcom/android/wifi/x/android/hardware/wifi/supplicant/V1_0/ISupplicantIface$Proxy;->asBinder()Landroid/os/IHwBinder;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Object;->hashCode()I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public interfaceChain()Ljava/util/ArrayList;
+    .registers 5
+
+    .line 795
+    new-instance v0, Landroid/os/HwParcel;
+
+    invoke-direct {v0}, Landroid/os/HwParcel;-><init>()V
+
+    .line 796
+    const-string v1, "android.hidl.base@1.0::IBase"
+
+    invoke-virtual {v0, v1}, Landroid/os/HwParcel;->writeInterfaceToken(Ljava/lang/String;)V
+
+    .line 798
+    new-instance v1, Landroid/os/HwParcel;
+
+    invoke-direct {v1}, Landroid/os/HwParcel;-><init>()V
+
+    .line 800
+    :try_start_f
+    iget-object p0, p0, Lcom/android/wifi/x/android/hardware/wifi/supplicant/V1_0/ISupplicantIface$Proxy;->mRemote:Landroid/os/IHwBinder;
+
+    const v2, 0xf43484e
+
+    const/4 v3, 0x0
+
+    invoke-interface {p0, v2, v0, v1, v3}, Landroid/os/IHwBinder;->transact(ILandroid/os/HwParcel;Landroid/os/HwParcel;I)V
+
+    .line 801
+    invoke-virtual {v1}, Landroid/os/HwParcel;->verifySuccess()V
+
+    .line 802
+    invoke-virtual {v0}, Landroid/os/HwParcel;->releaseTemporaryStorage()V
+
+    .line 804
+    invoke-virtual {v1}, Landroid/os/HwParcel;->readStringVector()Ljava/util/ArrayList;
+
+    move-result-object p0
+    :try_end_22
+    .catchall {:try_start_f .. :try_end_22} :catchall_26
+
+    .line 807
+    invoke-virtual {v1}, Landroid/os/HwParcel;->release()V
+
+    return-object p0
+
+    :catchall_26
+    move-exception p0
+
+    invoke-virtual {v1}, Landroid/os/HwParcel;->release()V
+
+    .line 808
+    throw p0
+.end method
+
+.method public interfaceDescriptor()Ljava/lang/String;
+    .registers 5
+
+    .line 832
+    new-instance v0, Landroid/os/HwParcel;
+
+    invoke-direct {v0}, Landroid/os/HwParcel;-><init>()V
+
+    .line 833
+    const-string v1, "android.hidl.base@1.0::IBase"
+
+    invoke-virtual {v0, v1}, Landroid/os/HwParcel;->writeInterfaceToken(Ljava/lang/String;)V
+
+    .line 835
+    new-instance v1, Landroid/os/HwParcel;
+
+    invoke-direct {v1}, Landroid/os/HwParcel;-><init>()V
+
+    .line 837
+    :try_start_f
+    iget-object p0, p0, Lcom/android/wifi/x/android/hardware/wifi/supplicant/V1_0/ISupplicantIface$Proxy;->mRemote:Landroid/os/IHwBinder;
+
+    const v2, 0xf445343
+
+    const/4 v3, 0x0
+
+    invoke-interface {p0, v2, v0, v1, v3}, Landroid/os/IHwBinder;->transact(ILandroid/os/HwParcel;Landroid/os/HwParcel;I)V
+
+    .line 838
+    invoke-virtual {v1}, Landroid/os/HwParcel;->verifySuccess()V
+
+    .line 839
+    invoke-virtual {v0}, Landroid/os/HwParcel;->releaseTemporaryStorage()V
+
+    .line 841
+    invoke-virtual {v1}, Landroid/os/HwParcel;->readString()Ljava/lang/String;
+
+    move-result-object p0
+    :try_end_22
+    .catchall {:try_start_f .. :try_end_22} :catchall_26
+
+    .line 844
+    invoke-virtual {v1}, Landroid/os/HwParcel;->release()V
+
+    return-object p0
+
+    :catchall_26
+    move-exception p0
+
+    invoke-virtual {v1}, Landroid/os/HwParcel;->release()V
+
+    .line 845
+    throw p0
+.end method
+
+.method public toString()Ljava/lang/String;
+    .registers 2
+
+    .line 485
+    :try_start_0
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0}, Lcom/android/wifi/x/android/hardware/wifi/supplicant/V1_0/ISupplicantIface$Proxy;->interfaceDescriptor()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p0, "@Proxy"
+
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+    :try_end_15
+    .catch Landroid/os/RemoteException; {:try_start_0 .. :try_end_15} :catch_16
+
+    return-object p0
+
+    .line 489
+    :catch_16
+    const-string p0, "[class or subclass of android.hardware.wifi.supplicant@1.0::ISupplicantIface]@Proxy"
+
+    return-object p0
+.end method

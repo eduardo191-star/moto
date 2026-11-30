@@ -1,0 +1,93 @@
+.class abstract Landroid/net/connectivity/com/google/protobuf/ListFieldSchemas;
+.super Ljava/lang/Object;
+.source "ListFieldSchemas.java"
+
+
+# static fields
+.field private static final FULL_SCHEMA:Landroid/net/connectivity/com/google/protobuf/ListFieldSchema;
+
+.field private static final LITE_SCHEMA:Landroid/net/connectivity/com/google/protobuf/ListFieldSchema;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 1
+
+    .line 12
+    invoke-static {}, Landroid/net/connectivity/com/google/protobuf/ListFieldSchemas;->loadSchemaForFullRuntime()Landroid/net/connectivity/com/google/protobuf/ListFieldSchema;
+
+    move-result-object v0
+
+    sput-object v0, Landroid/net/connectivity/com/google/protobuf/ListFieldSchemas;->FULL_SCHEMA:Landroid/net/connectivity/com/google/protobuf/ListFieldSchema;
+
+    .line 13
+    new-instance v0, Landroid/net/connectivity/com/google/protobuf/ListFieldSchemaLite;
+
+    invoke-direct {v0}, Landroid/net/connectivity/com/google/protobuf/ListFieldSchemaLite;-><init>()V
+
+    sput-object v0, Landroid/net/connectivity/com/google/protobuf/ListFieldSchemas;->LITE_SCHEMA:Landroid/net/connectivity/com/google/protobuf/ListFieldSchema;
+
+    return-void
+.end method
+
+.method static full()Landroid/net/connectivity/com/google/protobuf/ListFieldSchema;
+    .registers 1
+
+    .line 16
+    sget-object v0, Landroid/net/connectivity/com/google/protobuf/ListFieldSchemas;->FULL_SCHEMA:Landroid/net/connectivity/com/google/protobuf/ListFieldSchema;
+
+    return-object v0
+.end method
+
+.method static lite()Landroid/net/connectivity/com/google/protobuf/ListFieldSchema;
+    .registers 1
+
+    .line 20
+    sget-object v0, Landroid/net/connectivity/com/google/protobuf/ListFieldSchemas;->LITE_SCHEMA:Landroid/net/connectivity/com/google/protobuf/ListFieldSchema;
+
+    return-object v0
+.end method
+
+.method private static loadSchemaForFullRuntime()Landroid/net/connectivity/com/google/protobuf/ListFieldSchema;
+    .registers 3
+
+    .line 24
+    sget-boolean v0, Landroid/net/connectivity/com/google/protobuf/Android;->assumeLiteRuntime:Z
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_6
+
+    return-object v1
+
+    .line 28
+    :cond_6
+    :try_start_6
+    const-string v0, "com.google.protobuf.ListFieldSchemaFull"
+
+    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    const/4 v2, 0x0
+
+    .line 29
+    new-array v2, v2, [Ljava/lang/Class;
+
+    invoke-virtual {v0, v1}, Ljava/lang/Class;->getDeclaredConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v1}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/net/connectivity/com/google/protobuf/ListFieldSchema;
+    :try_end_19
+    .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_19} :catch_1a
+
+    return-object v0
+
+    :catch_1a
+    return-object v1
+.end method

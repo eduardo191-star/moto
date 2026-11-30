@@ -1,0 +1,30 @@
+.class public final synthetic Lcom/android/server/ranging/engine/UwbMakeBeforeBreakEngine$$ExternalSyntheticLambda7;
+.super Ljava/lang/Object;
+.source "R8$$SyntheticClass"
+
+# interfaces
+.implements Ljava/util/function/DoublePredicate;
+
+
+# direct methods
+.method public synthetic constructor <init>()V
+    .registers 1
+
+    .line 0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final test(D)Z
+    .registers 3
+
+    .line 0
+    invoke-static {p1, p2}, Lcom/android/server/ranging/engine/UwbMakeBeforeBreakEngine;->$r8$lambda$u6Ta8DUBZ60xk6Qg4KvBu0olNY0(D)Z
+
+    move-result p0
+
+    return p0
+.end method

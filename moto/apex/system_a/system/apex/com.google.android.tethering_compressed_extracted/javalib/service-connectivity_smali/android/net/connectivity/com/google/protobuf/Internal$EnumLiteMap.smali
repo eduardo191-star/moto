@@ -1,0 +1,14 @@
+.class public interface abstract Landroid/net/connectivity/com/google/protobuf/Internal$EnumLiteMap;
+.super Ljava/lang/Object;
+.source "Internal.java"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroid/net/connectivity/com/google/protobuf/Internal;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x609
+    name = "EnumLiteMap"
+.end annotation
