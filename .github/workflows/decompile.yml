@@ -1,0 +1,219 @@
+name: Decompile JARs and APEXes to smali
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: decompile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install APEX extraction tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y erofs-utils e2fsprogs p7zip-full
+          echo "--- tools ---"
+          which fsck.erofs debugfs unzip java
+
+      - name: Clone google/smali and build baksmali
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/google/smali.git /tmp/smali-src
+          cd /tmp/smali-src
+          ./gradlew :baksmali:fatJar --no-daemon
+          BAK=$(find baksmali/build/libs -name 'baksmali-*-fat.jar' | head -1)
+          echo "BAKSMALI=$BAK" >> "$GITHUB_ENV"
+          echo "--- baksmali built: $BAK ---"
+          java -jar "$BAK" --version
+
+      - name: Decompile all JARs (moto/csds particion)
+        run: |
+          set -uo pipefail
+          BAK="$BAKSMALI"
+          TOTAL=0; DECOMPILED=0; NODEX=0; FAILED=0
+
+          decompile_jar() {
+            local jar="$1"
+            TOTAL=$((TOTAL+1))
+            local out="${jar%.*}_smali"
+            if [[ -f "$out/.decompiled_ok" || -f "$out/.no_dex" ]]; then
+              DECOMPILED=$((DECOMPILED+1))
+              return 0
+            fi
+            local tmp
+            tmp=$(mktemp -d)
+            if ! unzip -o -q -j "$jar" 'classes*.dex' -d "$tmp" 2>/dev/null || ! compgen -G "$tmp/classes*.dex" > /dev/null; then
+              echo "NO-DEX: $jar"
+              mkdir -p "$out" && touch "$out/.no_dex"
+              NODEX=$((NODEX+1))
+              rm -rf "$tmp"
+              return 0
+            fi
+            rm -rf "$out"; mkdir -p "$out"
+            local ok=1
+            for dex in "$tmp"/classes*.dex; do
+              if ! java -Xmx4g -jar "$BAK" d -o "$out" "$dex" > /dev/null 2>&1; then
+                echo "FAILED: $jar ($dex)"
+                ok=0
+              fi
+            done
+            rm -rf "$tmp"
+            if [[ $ok -eq 1 ]]; then
+              touch "$out/.decompiled_ok"
+              DECOMPILED=$((DECOMPILED+1))
+            else
+              FAILED=$((FAILED+1))
+            fi
+          }
+
+          while IFS= read -r -d '' j; do decompile_jar "$j"; done < <(find "moto/csds particion" -name '*.jar' -type f -print0)
+
+          echo "=== csds particion: total=$TOTAL decompiled=$DECOMPILED no-dex=$NODEX failed=$FAILED ==="
+          echo "CSDS_TOTAL=$TOTAL" >> "$GITHUB_ENV"
+          echo "CSDS_FAILED=$FAILED" >> "$GITHUB_ENV"
+
+      - name: Extract all APEXes and decompile their JARs
+        run: |
+          set -uo pipefail
+          BAK="$BAKSMALI"
+          TOTAL=0; DECOMPILED=0; NODEX=0; FAILED=0
+
+          decompile_jar() {
+            local jar="$1"
+            TOTAL=$((TOTAL+1))
+            local out="${jar%.*}_smali"
+            if [[ -f "$out/.decompiled_ok" || -f "$out/.no_dex" ]]; then
+              DECOMPILED=$((DECOMPILED+1))
+              return 0
+            fi
+            local tmp
+            tmp=$(mktemp -d)
+            if ! unzip -o -q -j "$jar" 'classes*.dex' -d "$tmp" 2>/dev/null || ! compgen -G "$tmp/classes*.dex" > /dev/null; then
+              echo "NO-DEX: $jar"
+              mkdir -p "$out" && touch "$out/.no_dex"
+              NODEX=$((NODEX+1))
+              rm -rf "$tmp"
+              return 0
+            fi
+            rm -rf "$out"; mkdir -p "$out"
+            local ok=1
+            for dex in "$tmp"/classes*.dex; do
+              if ! java -Xmx4g -jar "$BAK" d -o "$out" "$dex" > /dev/null 2>&1; then
+                echo "FAILED: $jar ($dex)"
+                ok=0
+              fi
+            done
+            rm -rf "$tmp"
+            if [[ $ok -eq 1 ]]; then
+              touch "$out/.decompiled_ok"
+              DECOMPILED=$((DECOMPILED+1))
+            else
+              FAILED=$((FAILED+1))
+            fi
+          }
+
+          extract_apex() {
+            local apex="$1"
+            local out="${apex%.apex}_extracted"
+            if [[ -d "$out/.extracted_ok" ]]; then return 0; fi
+            local work
+            work=$(mktemp -d)
+            unzip -o -q "$apex" -d "$work" 2>/dev/null || true
+            # APEX comprimido: contiene original_apex dentro (es otro zip)
+            if [[ -f "$work/original_apex" ]]; then
+              local w2="$work/orig"
+              mkdir -p "$w2"
+              unzip -o -q "$work/original_apex" -d "$w2" 2>/dev/null || true
+              rm -f "$work/original_apex"
+              work="$w2"
+            fi
+            local img
+            img=$(find "$work" \( -name 'apex_payload.img' -o -name '*.img' \) -type f | head -1)
+            if [[ -z "$img" ]]; then
+              echo "NO-IMG: $apex"
+              rm -rf "$work"
+              return 0
+            fi
+            rm -rf "$out"; mkdir -p "$out"
+            local ftype
+            ftype=$(file -b "$img")
+            if echo "$ftype" | grep -qi erofs; then
+              if ! fsck.erofs --extract="$out" "$img" > /dev/null 2>&1; then
+                echo "EROFS-FAIL: $apex"
+              fi
+            else
+              if ! debugfs -R "rdump / $out" "$img" > /dev/null 2>&1; then
+                echo "EXT4-FAIL: $apex"
+              fi
+            fi
+            rm -rf "$work"
+            mkdir -p "$out/.extracted_ok"
+            echo "EXTRACTED: $apex -> $out"
+          }
+
+          while IFS= read -r -d '' a; do extract_apex "$a"; done < <(find moto/apex -name '*.apex' -type f -print0)
+
+          # Decompilar todos los JARs encontrados dentro de los apex extraidos
+          while IFS= read -r -d '' j; do decompile_jar "$j"; done < <(find moto/apex -name '*.jar' -type f -print0)
+
+          echo "=== apex: total=$TOTAL decompiled=$DECOMPILED no-dex=$NODEX failed=$FAILED ==="
+          echo "APEX_TOTAL=$TOTAL" >> "$GITHUB_ENV"
+          echo "APEX_FAILED=$FAILED" >> "$GITHUB_ENV"
+
+      - name: Verify every JAR was decompiled
+        run: |
+          set -uo pipefail
+          MISSING=0
+          COUNT=0
+          while IFS= read -r -d '' j; do
+            COUNT=$((COUNT+1))
+            out="${j%.*}_smali"
+            if [[ ! -f "$out/.decompiled_ok" && ! -f "$out/.no_dex" ]]; then
+              echo "MISSING OUTPUT: $j"
+              MISSING=$((MISSING+1))
+            fi
+          done < <(find moto -name '*.jar' -type f -print0)
+          echo "=== VERIFICACION: jars encontrados=$COUNT sin salida=$MISSING ==="
+          echo "Jars csds particion (esperados: 67): $(find 'moto/csds particion' -name '*.jar' -type f | wc -l)"
+          if [[ $MISSING -ne 0 ]]; then
+            echo "::warning::Faltan $MISSING jars por decompilar (revisa el log)"
+          fi
+
+      - name: Commit and push decompiled smali
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A moto
+          if git diff --cached --quiet; then
+            echo "No hay cambios que commitear"
+          else
+            git commit -m "Add smali decompiled from JARs and APEXes [skip ci]"
+            git push
+          fi
+          echo "=== Resumen final ==="
+          echo "csds particion: ${CSDS_TOTAL:-0} jars (fallidos: ${CSDS_FAILED:-0})"
+          echo "apex: ${APEX_TOTAL:-0} jars (fallidos: ${APEX_FAILED:-0})"
+          df -h /
