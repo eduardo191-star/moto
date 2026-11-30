@@ -1,0 +1,2 @@
+
+com.android.neuralnetworks¨†›¬:libneuralnetworks.soBlibbinder_ndk.soBlibc.soBlibdl.soB	liblog.soBlibm.soBlibnativewindow.soB libneuralnetworks_packageinfo.soBlibstatssocket.soBlibvndksupport.so

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<config><compat-change enableSinceTargetSdk="10000" id="424093067" name="RESTRICT_DEPRECATED_DATA_BUILDER_CONSTRUCTORS" /><compat-change enableSinceTargetSdk="35" id="303742236" name="ROLE_MANAGER_USER_HANDLE_AWARE" /></config>

@@ -1,0 +1,2 @@
+
+com.android.virtB	libEGL.soBlibGLESv2.soBlibaaudio.soBlibandroidicu.soBlibbinder_ndk.soBlibbinder_rpc_unstable.soBlibc.soBlibcgrouprc.soBlibdl.soB	liblog.soBlibm.soBlibnativehelper.soBlibnativewindow.soBlibselinux.soBlibstatspull.soBlibstatssocket.soBlibvndksupport.soBlibz.soJlibvirtualizationservice_jni.soJlibvirtualmachine_jni.so

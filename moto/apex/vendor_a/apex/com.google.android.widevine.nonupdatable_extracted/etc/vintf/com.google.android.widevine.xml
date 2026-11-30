@@ -1,0 +1,10 @@
+<!--
+    Input:
+        out/soong/.intermediates/vendor/widevine/libwvdrmengine/apex/com.google.android.widevine.xml/android_arm64_armv8-a/com.google.android.widevine.xml
+-->
+<manifest version="8.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.drm</name>
+        <fqname>IDrmFactory/widevine</fqname>
+    </hal>
+</manifest>
