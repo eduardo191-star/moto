@@ -48,9 +48,10 @@ exposed ids or the device has to be prepared before boot.
 
 ## 2. Video profiles: MediaTek adds a parallel API
 
-`com.mediatek.camcorder.CamcorderProfileEx` (in `mediatek-framework.jar`,
-package-private `blacklist`) mirrors `android.media.CamcorderProfile` but accepts
-MediaTek's wider quality range:
+`com.mediatek.camcorder.CamcorderProfileEx` (in `mediatek-framework.jar`;
+the class carries no list annotation, but both `getProfile` overloads are
+`blacklist`) mirrors `android.media.CamcorderProfile` but accepts MediaTek's
+wider quality range:
 
 | constant | value |
 | --- | --- |

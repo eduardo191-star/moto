@@ -46,7 +46,15 @@ python3 tools/index-and-audit.py --index
 
 # check a decompiled APK against the device
 python3 tools/index-and-audit.py --audit /path/to/apktool-output --out report.md
+
+# what the camera framework exposes here, rebuilt from the smali
+python3 tools/camera_access.py
+python3 -m unittest discover -s tools -p 'test_*.py'
 ```
+
+`docs/camera-access-report.md` is the camera-access report: which ids an app
+gets, why the aux gate reveals nothing on this unit, what MediaTek's
+`blacklist`-only camera API adds, and what remains HAL-side.
 
 The audit lists every `android/*` type the APK mentions that neither the device
 nor the APK itself provides, tagged by how it is used:
