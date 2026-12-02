@@ -5,3 +5,6 @@
 /vendor_a/
 /vendor_dlkm_a/
 /*.log
+
+__pycache__/
+*.pyc
